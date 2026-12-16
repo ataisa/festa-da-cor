@@ -3,21 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Festa da Cor</title>
+  <title>Amigo Secreto</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-top: #12121a;
-      --bg-bottom: #09090e;
-      --accent: #a855f7;
-      --accent-soft: rgba(168, 85, 247, 0.22);
-      --text-main: #f8fafc;
-      --text-muted: rgba(248, 250, 252, 0.72);
-      --surface: rgba(255, 255, 255, 0.06);
-      --surface-hover: rgba(255, 255, 255, 0.12);
-      --border: rgba(255, 255, 255, 0.12);
+      --bg-top: #1c1d22;
+      --bg-bottom: #0d0e12;
+      --rainbow: linear-gradient(
+        90deg,
+        #ff5e7e 0%,
+        #ff9a3c 18%,
+        #ffd43b 36%,
+        #4ade80 54%,
+        #38bdf8 72%,
+        #a855f7 88%,
+        #ff5e7e 100%
+      );
+      --text-main: #f4f4f6;
+      --text-muted: rgba(244, 244, 246, 0.72);
+      --surface: rgba(255, 255, 255, 0.055);
+      --surface-hover: rgba(255, 255, 255, 0.1);
+      --border: rgba(255, 255, 255, 0.11);
       --radius: 20px;
     }
 
@@ -35,9 +43,8 @@
       min-height: 100vh;
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       color: var(--text-main);
-      background: radial-gradient(circle at 50% 18%, var(--bg-top) 0%, var(--bg-bottom) 78%);
+      background: radial-gradient(circle at 50% 15%, var(--bg-top) 0%, var(--bg-bottom) 78%);
       background-attachment: fixed;
-      transition: background 0.9s ease;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
@@ -50,14 +57,34 @@
       display: none !important;
     }
 
-    /* Canvas de confete */
-    #confetti-canvas {
+    /* Canvas de fogos de artifício e confetes arco-íris */
+    #fx-canvas {
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
       pointer-events: none;
       z-index: 50;
+    }
+
+    /* Texto arco-íris animado */
+    .rainbow-text {
+      background: var(--rainbow);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: rainbowFlow 5s linear infinite;
+    }
+
+    .rainbow-bar {
+      height: 4px;
+      width: 84px;
+      border-radius: 999px;
+      background: var(--rainbow);
+      background-size: 220% auto;
+      animation: rainbowFlow 5s linear infinite;
+      margin: 0 auto;
     }
 
     /* ========================
@@ -79,17 +106,17 @@
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
-      padding: 0.45rem 1rem;
+      padding: 0.45rem 1.05rem;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.09);
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       font-size: 0.78rem;
       font-weight: 700;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.88);
+      color: rgba(255, 255, 255, 0.86);
       backdrop-filter: blur(10px);
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.45rem;
     }
 
     .home-card {
@@ -97,29 +124,14 @@
       width: 100%;
       padding: 2.6rem 2rem;
       border-radius: 28px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.11);
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.1);
       backdrop-filter: blur(16px);
       box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
     }
 
-    .color-dots-row {
-      display: flex;
-      justify-content: center;
-      gap: 0.5rem;
-      margin-bottom: 1.6rem;
-    }
-
-    .color-dots-row span {
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      display: inline-block;
-      box-shadow: 0 0 12px rgba(255, 255, 255, 0.25);
-    }
-
     .home-card h1 {
-      font-size: clamp(2rem, 6vw, 2.75rem);
+      font-size: clamp(2.1rem, 6.5vw, 2.85rem);
       font-weight: 900;
       letter-spacing: -0.02em;
       margin-bottom: 0.75rem;
@@ -172,13 +184,14 @@
       font-size: clamp(1rem, 3.2vw, 1.15rem);
       color: var(--text-muted);
       line-height: 1.6;
-      max-width: 420px;
+      max-width: 430px;
       margin: 0 auto 2.3rem;
     }
 
     .reveal-btn {
+      position: relative;
       appearance: none;
-      border: none;
+      border: 2px solid transparent;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -187,19 +200,22 @@
       padding: 1.15rem 2.4rem;
       border-radius: 999px;
       font-family: 'Outfit', sans-serif;
-      font-size: 1.18rem;
+      font-size: 1.16rem;
       font-weight: 800;
       letter-spacing: 0.01em;
-      color: #0b0b12;
-      background: linear-gradient(135deg, #ffffff 0%, #e9e4ff 100%);
-      box-shadow: 0 14px 40px rgba(255, 255, 255, 0.22), 0 0 0 0 rgba(255, 255, 255, 0.4);
+      color: #ffffff;
+      background:
+        linear-gradient(#1b1c22, #1b1c22) padding-box,
+        var(--rainbow) border-box;
+      background-size: 100% 100%, 220% auto;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45), 0 0 28px rgba(168, 85, 247, 0.25);
       transition: transform 0.22s ease, box-shadow 0.22s ease;
-      animation: pulseGlow 2.4s infinite;
+      animation: rainbowFlow 5s linear infinite, pulseGlow 2.4s infinite;
     }
 
     .reveal-btn:hover {
       transform: translateY(-3px) scale(1.03);
-      box-shadow: 0 20px 50px rgba(255, 255, 255, 0.32);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.5), 0 0 36px rgba(56, 189, 248, 0.35);
     }
 
     .reveal-btn:active {
@@ -207,7 +223,7 @@
     }
 
     .pre-reveal-note {
-      margin-top: 1.4rem;
+      margin-top: 1.45rem;
       font-size: 0.86rem;
       color: rgba(255, 255, 255, 0.48);
     }
@@ -221,7 +237,6 @@
       z-index: 2;
     }
 
-    /* Bloco protagonista (ocupa a tela toda para máximo destaque!) */
     .reveal-hero {
       min-height: 92vh;
       display: flex;
@@ -229,7 +244,7 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 3rem 1.5rem 2.5rem;
+      padding: 3rem 1.5rem 3.5rem;
       position: relative;
     }
 
@@ -239,92 +254,106 @@
       animation: revealPop 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
     }
 
-    .revealed-name {
-      font-size: clamp(3.4rem, 13vw, 6.8rem);
+    .reveal-intro-label {
+      font-size: clamp(1rem, 3.4vw, 1.22rem);
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.72);
+      margin-bottom: 0.5rem;
+    }
+
+    .revealed-friend-name {
+      font-size: clamp(3.6rem, 13.5vw, 7rem);
       font-weight: 900;
-      line-height: 1.02;
+      line-height: 1.04;
       letter-spacing: -0.03em;
-      color: var(--accent);
-      text-shadow: 0 10px 45px var(--accent-soft);
-      margin-bottom: 1.15rem;
+      margin-bottom: 1.2rem;
       word-break: break-word;
+      filter: drop-shadow(0 12px 32px rgba(0, 0, 0, 0.45));
     }
 
-    /* Tratamento especial para a cor Preto ficar realmente preta e super legível */
-    body.theme-preto .revealed-name {
-      color: #08080b;
-      -webkit-text-stroke: 2px rgba(255, 255, 255, 0.82);
-      text-shadow: 0 0 38px rgba(255, 255, 255, 0.28), 0 10px 28px rgba(0, 0, 0, 0.7);
-    }
-
-    body.theme-branco .revealed-name {
-      color: #ffffff;
-      text-shadow: 0 0 36px rgba(255, 255, 255, 0.42), 0 10px 30px rgba(0, 0, 0, 0.35);
-    }
-
-    .color-badge-wrap {
+    .revealed-sub-badge {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 0.75rem;
-      padding: 0.7rem 1.55rem;
+      gap: 0.55rem;
+      padding: 0.55rem 1.25rem;
       border-radius: 999px;
-      background: rgba(0, 0, 0, 0.28);
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 1.75rem;
+    }
+
+    /* Card de regra / tutorial do valor mínimo de R$ 50 */
+    .rule-tutorial-box {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 1.15rem 1.35rem;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
       backdrop-filter: blur(12px);
-      margin-bottom: 1.8rem;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+      text-align: center;
     }
 
-    .color-swatch-dot {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      background: var(--accent);
-      border: 2px solid rgba(255, 255, 255, 0.75);
-      box-shadow: 0 0 16px var(--accent-soft);
-      flex-shrink: 0;
-    }
-
-    body.theme-preto .color-swatch-dot {
-      background: #0a0a0d;
-      border-color: rgba(255, 255, 255, 0.75);
-    }
-
-    .color-name-label {
+    .rule-tutorial-title {
       font-family: 'Outfit', sans-serif;
-      font-size: clamp(1.35rem, 4.5vw, 1.85rem);
+      font-size: 0.82rem;
       font-weight: 800;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.65);
+      margin-bottom: 0.45rem;
+    }
+
+    .rule-tutorial-text {
+      font-size: clamp(0.95rem, 2.9vw, 1.05rem);
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .rule-tutorial-text strong {
       color: #ffffff;
     }
 
-    .fun-message {
-      font-size: clamp(1.06rem, 3.2vw, 1.24rem);
-      line-height: 1.7;
-      color: rgba(255, 255, 255, 0.9);
-      max-width: 540px;
-      margin: 0 auto;
-      font-weight: 500;
+    .replay-fx-btn {
+      margin-top: 1.35rem;
+      appearance: none;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: rgba(255, 255, 255, 0.78);
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .replay-fx-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
     }
 
     .scroll-hint {
       position: absolute;
-      bottom: 1.6rem;
+      bottom: 1.4rem;
       left: 50%;
       transform: translateX(-50%);
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
       text-decoration: none;
-      color: rgba(255, 255, 255, 0.56);
+      color: rgba(255, 255, 255, 0.54);
       font-size: 0.84rem;
       font-weight: 600;
       padding: 0.45rem 0.9rem;
       border-radius: 999px;
       transition: color 0.2s ease, background 0.2s ease;
       animation: gentleBounce 2.4s infinite;
+      white-space: nowrap;
     }
 
     .scroll-hint:hover {
@@ -334,39 +363,53 @@
 
     /* Seção de Sugestões — fica abaixo, discreta e sem tirar o destaque da revelação */
     .suggestions-section {
-      max-width: 820px;
+      max-width: 780px;
       margin: 0 auto;
-      padding: 2.5rem 1.25rem 4.5rem;
+      padding: 2.2rem 1.25rem 4.5rem;
       text-align: center;
     }
 
-    .suggestions-divider {
-      width: 64px;
-      height: 3px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.22);
-      margin: 0 auto 2rem;
+    .suggestions-header {
+      margin-top: 1.6rem;
+      margin-bottom: 1.6rem;
     }
 
     .suggestions-header h2 {
-      font-size: clamp(1.25rem, 4vw, 1.55rem);
+      font-size: clamp(1.28rem, 4vw, 1.6rem);
       font-weight: 800;
-      color: rgba(255, 255, 255, 0.92);
+      color: rgba(255, 255, 255, 0.94);
       margin-bottom: 0.45rem;
     }
 
     .suggestions-header p {
-      font-size: 0.92rem;
-      color: rgba(255, 255, 255, 0.65);
-      max-width: 480px;
-      margin: 0 auto 1.8rem;
+      font-size: 0.93rem;
+      color: rgba(255, 255, 255, 0.66);
+      max-width: 540px;
+      margin: 0 auto;
       line-height: 1.55;
+    }
+
+    .friend-quote-box {
+      max-width: 580px;
+      margin: 0 auto 1.6rem;
+      padding: 1rem 1.25rem;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.045);
+      border-left: 3px solid #a855f7;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-style: italic;
+      font-size: 0.94rem;
+      color: rgba(255, 255, 255, 0.85);
+      line-height: 1.6;
+      text-align: left;
     }
 
     .suggestions-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 0.85rem;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 0.9rem;
       text-align: left;
     }
 
@@ -374,10 +417,10 @@
       display: flex;
       align-items: center;
       gap: 0.9rem;
-      padding: 1rem 1.1rem;
+      padding: 1.05rem 1.15rem;
       border-radius: 16px;
-      background: rgba(0, 0, 0, 0.24);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.11);
       color: #ffffff;
       text-decoration: none;
       backdrop-filter: blur(10px);
@@ -386,19 +429,19 @@
 
     .idea-card:hover {
       transform: translateY(-3px);
-      background: rgba(0, 0, 0, 0.36);
-      border-color: rgba(255, 255, 255, 0.3);
+      background: rgba(255, 255, 255, 0.095);
+      border-color: rgba(255, 255, 255, 0.28);
     }
 
     .idea-emoji {
-      width: 42px;
-      height: 42px;
+      width: 44px;
+      height: 44px;
       border-radius: 12px;
-      background: rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.08);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.3rem;
+      font-size: 1.35rem;
       flex-shrink: 0;
     }
 
@@ -409,20 +452,20 @@
 
     .idea-title {
       font-weight: 700;
-      font-size: 0.95rem;
+      font-size: 0.96rem;
       color: #ffffff;
-      margin-bottom: 0.15rem;
+      margin-bottom: 0.18rem;
     }
 
     .idea-sub {
-      font-size: 0.78rem;
-      color: rgba(255, 255, 255, 0.64);
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.62);
       line-height: 1.35;
     }
 
     .idea-arrow {
       font-size: 1rem;
-      color: rgba(255, 255, 255, 0.55);
+      color: rgba(255, 255, 255, 0.52);
       flex-shrink: 0;
       transition: transform 0.2s ease, color 0.2s ease;
     }
@@ -430,6 +473,34 @@
     .idea-card:hover .idea-arrow {
       transform: translate(2px, -2px);
       color: #ffffff;
+    }
+
+    .no-suggestions-card {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 1.8rem 1.5rem;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px dashed rgba(255, 255, 255, 0.16);
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .no-suggestions-card .empty-icon {
+      font-size: 2rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .no-suggestions-card h3 {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 0.4rem;
+    }
+
+    .no-suggestions-card p {
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.64);
+      line-height: 1.55;
     }
 
     /* ========================
@@ -440,8 +511,8 @@
       width: 100%;
       padding: 2.3rem 2rem;
       border-radius: 24px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.11);
       backdrop-filter: blur(16px);
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
       text-align: left;
@@ -555,7 +626,7 @@
     .btn {
       appearance: none;
       border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(255, 255, 255, 0.09);
+      background: rgba(255, 255, 255, 0.08);
       color: #ffffff;
       padding: 0.68rem 1.05rem;
       border-radius: 12px;
@@ -572,7 +643,7 @@
     }
 
     .btn:hover {
-      background: rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.15);
       transform: translateY(-1px);
     }
 
@@ -580,7 +651,7 @@
       background: linear-gradient(135deg, #8b5cf6, #ec4899);
       border-color: transparent;
       color: #ffffff;
-      box-shadow: 0 8px 24px rgba(139, 92, 246, 0.3);
+      box-shadow: 0 8px 24px rgba(139, 92, 246, 0.28);
     }
 
     .btn-primary:hover {
@@ -713,31 +784,23 @@
       cursor: pointer;
     }
 
-    .friend-color-row {
+    .friend-match-row {
       display: flex;
       align-items: center;
-      gap: 0.6rem;
+      gap: 0.55rem;
     }
 
-    .color-pill-admin {
+    .match-pill-admin {
       display: inline-flex;
       align-items: center;
-      gap: 0.45rem;
-      padding: 0.35rem 0.7rem;
+      gap: 0.4rem;
+      padding: 0.38rem 0.72rem;
       border-radius: 999px;
-      background: rgba(0, 0, 0, 0.32);
+      background: rgba(0, 0, 0, 0.34);
       border: 1px solid rgba(255, 255, 255, 0.14);
       font-size: 0.82rem;
       font-weight: 700;
-      min-width: 112px;
-    }
-
-    .color-pill-admin .mini-dot {
-      width: 13px;
-      height: 13px;
-      border-radius: 50%;
-      border: 1.5px solid rgba(255, 255, 255, 0.7);
-      flex-shrink: 0;
+      white-space: nowrap;
     }
 
     .spoiler-hidden {
@@ -788,7 +851,7 @@
       bottom: 1.5rem;
       left: 50%;
       transform: translateX(-50%) translateY(20px);
-      background: #181826;
+      background: #181822;
       color: #ffffff;
       border: 1px solid rgba(255, 255, 255, 0.2);
       padding: 0.75rem 1.25rem;
@@ -807,6 +870,11 @@
       transform: translateX(-50%) translateY(0);
     }
 
+    @keyframes rainbowFlow {
+      0% { background-position: 0% center; }
+      100% { background-position: 220% center; }
+    }
+
     @keyframes fadeUp {
       from { opacity: 0; transform: translateY(18px); }
       to { opacity: 1; transform: translateY(0); }
@@ -818,8 +886,8 @@
     }
 
     @keyframes pulseGlow {
-      0%, 100% { box-shadow: 0 14px 40px rgba(255, 255, 255, 0.22), 0 0 0 0 rgba(255, 255, 255, 0.32); }
-      50% { box-shadow: 0 16px 46px rgba(255, 255, 255, 0.3), 0 0 0 14px rgba(255, 255, 255, 0); }
+      0%, 100% { box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45), 0 0 24px rgba(168, 85, 247, 0.24); }
+      50% { box-shadow: 0 16px 46px rgba(0, 0, 0, 0.5), 0 0 36px rgba(56, 189, 248, 0.36); }
     }
 
     @keyframes gentleBounce {
@@ -829,26 +897,18 @@
   </style>
 </head>
 <body>
-  <canvas id="confetti-canvas"></canvas>
+  <canvas id="fx-canvas"></canvas>
 
   <!-- =========================
        TELA INICIAL (SEM TOKEN)
        ========================= -->
   <main id="view-home" class="center-screen hidden">
     <div class="home-card">
-      <div class="color-dots-row" aria-hidden="true">
-        <span style="background:#FF4D5E"></span>
-        <span style="background:#58B4FF"></span>
-        <span style="background:#FFD43B"></span>
-        <span style="background:#4ADE80"></span>
-        <span style="background:#FF75B5"></span>
-        <span style="background:#C084FC"></span>
-        <span style="background:#FF9238"></span>
-      </div>
-      <div class="pill-tag">🎨 Convite Exclusivo</div>
-      <h1>Festa da Cor</h1>
+      <div class="rainbow-bar" style="margin-bottom:1.4rem;"></div>
+      <div class="pill-tag">🎁 Sorteio Exclusivo</div>
+      <h1 class="rainbow-text">Amigo Secreto</h1>
       <p>
-        Cada convidado recebeu um link secreto e único para descobrir a sua cor.
+        Cada participante recebeu um link secreto e único para descobrir quem tirou.
         Abra o link que foi enviado para você para fazer a sua revelação!
       </p>
     </div>
@@ -875,49 +935,54 @@
     <!-- Estágio 1: Mistério + Botão Revelar -->
     <section id="pre-reveal-stage" class="center-screen">
       <div class="pre-reveal-wrap">
-        <div class="pill-tag">✨ Festa da Cor</div>
-        <h1 class="pre-reveal-greeting">Oi, <span id="pre-guest-name"></span>!</h1>
+        <div class="pill-tag">🎁 Amigo Secreto</div>
+        <h1 class="pre-reveal-greeting">Oi, <span id="pre-guest-name" class="rainbow-text"></span>!</h1>
         <p class="pre-reveal-sub">
-          Sua cor secreta para a Festa da Cor já foi sorteada.
-          Toque no botão abaixo para descobrir qual cor você vai levar!
+          O sorteio do nosso Amigo Secreto já foi feito!
+          Clique no botão abaixo para descobrir qual amigo você tirou.
         </p>
         <button id="btn-reveal" class="reveal-btn" type="button">
           <span>🎁</span>
-          <span>Revelar minha cor</span>
+          <span>Revelar meu amigo secreto</span>
         </button>
-        <p class="pre-reveal-note">Segredo, hein — não deixa ninguém espiar sua tela 👀</p>
+        <p class="pre-reveal-note">Segredo absoluto, hein — não deixa ninguém espiar sua tela 👀</p>
       </div>
     </section>
 
-    <!-- Estágio 2: Revelação em destaque + Sugestões abaixo -->
+    <!-- Estágio 2: Revelação em destaque arco-íris + Sugestões abaixo -->
     <div id="revealed-stage" class="hidden">
       <section class="reveal-hero">
         <div class="reveal-hero-inner">
-          <div class="pill-tag">🎨 Festa da Cor</div>
-          <h1 id="revealed-guest-name" class="revealed-name"></h1>
-          <div class="color-badge-wrap">
-            <span class="color-swatch-dot" aria-hidden="true"></span>
-            <span id="revealed-color-name" class="color-name-label"></span>
+          <div class="pill-tag">✨ Amigo Secreto</div>
+          <p class="reveal-intro-label">
+            Oi, <span id="revealed-giver-name"></span>! Você tirou...
+          </p>
+          <h1 id="revealed-friend-name" class="revealed-friend-name rainbow-text"></h1>
+          <div class="revealed-sub-badge">
+            <span>🌈</span>
+            <span>Guarda esse segredo até o dia da troca!</span>
           </div>
-          <p id="revealed-fun-text" class="fun-message"></p>
+
+          <div class="rule-tutorial-box">
+            <div class="rule-tutorial-title">📌 Regrinha do Amigo Secreto</div>
+            <p class="rule-tutorial-text">
+              O valor mínimo de cada presente é de <strong>R$ 50,00</strong>.
+              Confira abaixo se <strong id="rule-friend-name"></strong> já deixou sugestões de presente e capricha na escolha! 🎁
+            </p>
+          </div>
+
+          <button id="btn-replay-fx" class="replay-fx-btn" type="button">🎆 Soltar fogos de novo</button>
         </div>
 
         <a href="#sugestoes" class="scroll-hint">
-          <span>Ideias baratinhas na sua cor</span>
+          <span>Ver sugestões de presente</span>
           <span>↓</span>
         </a>
       </section>
 
       <section id="sugestoes" class="suggestions-section">
-        <div class="suggestions-divider"></div>
-        <div class="suggestions-header">
-          <h2>Sem ideia do que comprar? 💡</h2>
-          <p>
-            Algumas sugestões baratinhas e fáceis de encontrar na cor <strong id="suggestions-color-inline"></strong>.
-            Cada link abre em uma nova aba pra te inspirar!
-          </p>
-        </div>
-        <div id="suggestions-grid" class="suggestions-grid"></div>
+        <div class="rainbow-bar"></div>
+        <div id="suggestions-content"></div>
       </section>
     </div>
   </div>
@@ -929,7 +994,7 @@
     <form id="admin-login-form" class="admin-login-box">
       <div class="pill-tag" style="margin-bottom:1rem;">🔒 Área Restrita</div>
       <h1>Painel Admin</h1>
-      <p>Digite a senha para sortear as cores, gerar os links secretos e montar as mensagens.</p>
+      <p>Digite a senha para sortear o Amigo Secreto, gerar os links secretos e montar as mensagens do WhatsApp.</p>
 
       <label class="field-label" for="admin-password-input">Senha de acesso</label>
       <input
@@ -957,12 +1022,12 @@
   <main id="view-admin-panel" class="admin-container hidden">
     <header class="admin-topbar">
       <div>
-        <h1>🎨 Admin — Festa da Cor</h1>
-        <p>Sorteie as cores básicas, gere links secretos (sem nome na URL) e copie as mensagens prontas.</p>
+        <h1>🎁 Admin — Amigo Secreto</h1>
+        <p>Sorteie quem tira quem (ninguém se tira!), gere links secretos sem nomes na URL e envie pelo WhatsApp.</p>
       </div>
       <div class="admin-actions-row">
-        <button id="btn-toggle-spoiler" class="btn" type="button">👁️ Ocultar cores</button>
-        <button id="btn-reshuffle-all" class="btn btn-primary" type="button">🎲 Sortear cores aleatórias</button>
+        <button id="btn-toggle-spoiler" class="btn" type="button">🙈 Ocultar sorteados</button>
+        <button id="btn-reshuffle-all" class="btn btn-primary" type="button">🎲 Sortear Amigo Secreto</button>
         <button id="btn-copy-backup" class="btn" type="button">📄 Copiar resumo</button>
         <button id="btn-admin-logout" class="btn" type="button">Sair</button>
       </div>
@@ -973,18 +1038,18 @@
       <section class="panel-card">
         <h2>🌐 Link base do site</h2>
         <p class="panel-desc">
-          Os links dos amigos usam este endereço com um código aleatório (sem nome nem cor na URL).
+          Os links dos amigos usam este endereço com um código aleatório (nenhum nome aparece na URL).
         </p>
         <div id="local-file-warning" class="warning-banner hidden">
-          ⚠️ Você abriu o arquivo direto do computador. Quando publicar o site (ex: Netlify Drop, GitHub Pages ou Vercel), cole o link público abaixo para os links funcionarem no celular dos amigos!
+          ⚠️ Você abriu o arquivo direto do computador. Use o link do GitHub Pages abaixo para os links funcionarem no celular dos amigos!
         </div>
         <label class="field-label" for="base-url-input">URL onde o site está hospedado</label>
-        <input id="base-url-input" class="input" type="url" placeholder="https://seu-site.netlify.app/" />
+        <input id="base-url-input" class="input" type="url" placeholder="https://ataisa.github.io/festa-da-cor/" />
       </section>
 
       <!-- Editor do texto da mensagem -->
       <section class="panel-card">
-        <h2>💬 Mensagem para enviar junto</h2>
+        <h2>💬 Mensagem para enviar no WhatsApp</h2>
         <p class="panel-desc">
           Use <strong>{nome}</strong> para o nome do amigo e <strong>{link}</strong> para o link secreto dele.
         </p>
@@ -995,13 +1060,13 @@
       </section>
     </div>
 
-    <!-- Lista de convidados e links -->
+    <!-- Lista de participantes e links -->
     <section class="panel-card">
       <div class="progress-bar-header">
         <div>
-          <h2 style="margin-bottom:0.2rem;">👥 Convidados e links secretos</h2>
+          <h2 style="margin-bottom:0.2rem;">👥 Participantes e links secretos</h2>
           <p class="panel-desc" style="margin-bottom:0;">
-            Cada pessoa recebe uma cor básica única (sem repetir) e um link opaco diferente.
+            No sorteio automático, ninguém tira a si mesmo e todos são sorteados exatamente uma vez.
           </p>
         </div>
         <span id="sent-counter-chip" class="status-chip">Enviados: 0 / 9</span>
@@ -1015,7 +1080,7 @@
 
   <script>
     /* ============================================================
-       CONFIGURAÇÕES PRINCIPAIS (EDITE AQUI SE PRECISAR)
+       CONFIGURAÇÕES PRINCIPAIS
        ============================================================ */
     const ADMIN_PASSWORD_HASH = "26fe9f48d5567857";
 
@@ -1044,197 +1109,50 @@
     ];
 
     const DEFAULT_MESSAGE_TEMPLATE =
-`Oi, {nome}! 🎨✨
+`Oi, {nome}! 🎁✨
 
-Chegou a hora de descobrir a sua cor secreta da nossa Festa da Cor! 🥳
-Clica no seu link exclusivo abaixo para revelar (guarda segredo, hein 👀):
+Amigo Secreto! Clique aqui no link para saber qual amigo você tirou (guarda segredo, hein 👀):
 
 👉 {link}`;
 
     /* ============================================================
-       9 CORES BÁSICAS E FÁCEIS DE COMPRAR
-       (Sem cores difíceis como fúcsia, violeta ou neon)
+       SUGESTÕES DE PRESENTES POR AMIGO
+       - Só aparece para quem já deu sugestões!
+       - Quando outro amigo mandar sugestões, basta adicionar aqui.
        ============================================================ */
-    const COLORS = [
-      {
-        id: "vermelho",
-        name: "Vermelho",
-        accent: "#FF4D5E",
-        accentSoft: "rgba(255, 77, 94, 0.35)",
-        bgTop: "#5E121B",
-        bgBottom: "#29060B",
-        swatch: "#E53935",
-        confetti: ["#FF4D5E", "#FF8A95", "#D90429", "#FFFFFF"],
-        funText: "Cor de protagonista! Já pode ir direto na prateleira mais chamativa da loja — de Fini de morango a gloss e acessórios, tudo em vermelho entrega presença!",
-        ideas: [
-          { emoji: "🍬", title: "Fini Vermelho", desc: "Tubes Morango, Beijos ou Dentaduras", url: "https://lista.mercadolivre.com.br/bala-fini-morango" },
-          { emoji: "💄", title: "Gloss ou Lip Tint Vermelho", desc: "Opções baratinhas e fáceis de achar", url: "https://www.amazon.com.br/s?k=gloss+vermelho+barato" },
-          { emoji: "🖊️", title: "Caneta Vermelha fofa", desc: "Caneta em gel ou decorada na cor", url: "https://lista.mercadolivre.com.br/caneta-gel-vermelha-fofa" },
-          { emoji: "🔑", title: "Chaveiro Vermelho", desc: "Chaveirinho criativo e barato", url: "https://www.amazon.com.br/s?k=chaveiro+vermelho" },
-          { emoji: "🍫", title: "Doce embalagem vermelha", desc: "KitKat, Bis Xtra, M&M ou halls cereja", url: "https://www.amazon.com.br/s?k=kitkat+chocolate" },
-          { emoji: "🥤", title: "Copo ou Meia Vermelha", desc: "Lembrancinha útil e divertida", url: "https://lista.mercadolivre.com.br/copo-vermelho-barato" }
-        ]
-      },
-      {
-        id: "azul",
-        name: "Azul",
-        accent: "#58B4FF",
-        accentSoft: "rgba(88, 180, 255, 0.36)",
-        bgTop: "#0E2F5C",
-        bgBottom: "#06152B",
-        swatch: "#2196F3",
-        confetti: ["#58B4FF", "#93D5FF", "#1D4ED8", "#FFFFFF"],
-        funText: "A cor da paz, do mar e de quem vai passear na loja achando mil coisas sem esforço! Fácil, bonita e impossível de errar.",
-        ideas: [
-          { emoji: "🦈", title: "Fini Azul", desc: "Fini Tubarão ou Tubes Tutti-Frutti", url: "https://lista.mercadolivre.com.br/fini-tubarao-azul" },
-          { emoji: "💄", title: "Hidratante Labial / Gloss Azul", desc: "Lip balm azul clássico ou gloss brilho", url: "https://www.amazon.com.br/s?k=hidratante+labial+azul" },
-          { emoji: "🖊️", title: "Caneta Azul fofa", desc: "Caneta gel estilosa ou clássica divertida", url: "https://www.amazon.com.br/s?k=caneta+azul+fofa" },
-          { emoji: "🔑", title: "Chaveiro Azul", desc: "Chaveiro fofo em tons de azul", url: "https://lista.mercadolivre.com.br/chaveiro-azul" },
-          { emoji: "🍫", title: "Chocolate embalagem azul", desc: "Bis tradicional, Mentos ou Bubbaloo", url: "https://www.amazon.com.br/s?k=chocolate+bis+original" },
-          { emoji: "🧦", title: "Meia ou Copo Azul", desc: "Presente baratinho que todo mundo usa", url: "https://lista.mercadolivre.com.br/meia-azul" }
-        ]
-      },
-      {
-        id: "rosa",
-        name: "Rosa",
-        accent: "#FF77B7",
-        accentSoft: "rgba(255, 119, 183, 0.36)",
-        bgTop: "#5B1638",
-        bgBottom: "#290819",
-        swatch: "#EC4899",
-        confetti: ["#FF77B7", "#FFB3D9", "#DB2777", "#FFFFFF"],
-        funText: "Modo charme ativado! Pode comemorar porque metade da papelaria, da perfumaria e da seção de doces já foi feita pensando na sua cor.",
-        ideas: [
-          { emoji: "💄", title: "Gloss Rosa", desc: "Brilho labial ou lip oil rosinha", url: "https://www.amazon.com.br/s?k=gloss+rosa+barato" },
-          { emoji: "🍬", title: "Fini Rosa", desc: "Fini Beijos ou Tubes Morango", url: "https://lista.mercadolivre.com.br/fini-beijos" },
-          { emoji: "🖊️", title: "Caneta Rosa fofa", desc: "Caneta em gel decorada ou marca-texto", url: "https://www.amazon.com.br/s?k=caneta+rosa+fofa" },
-          { emoji: "🔑", title: "Chaveiro Rosa", desc: "Chaveirinho delicado ou divertido", url: "https://lista.mercadolivre.com.br/chaveiro-rosa" },
-          { emoji: "🎀", title: "Piranha ou Xuxinha Rosa", desc: "Acessório de cabelo baratinho", url: "https://www.amazon.com.br/s?k=piranha+cabelo+rosa" },
-          { emoji: "🍓", title: "Doce Rosa", desc: "Batom Morango, wafer ou balinhas rosa", url: "https://lista.mercadolivre.com.br/chocolate-batom-morango" }
-        ]
-      },
-      {
-        id: "roxo",
-        name: "Roxo",
-        accent: "#C084FC",
-        accentSoft: "rgba(192, 132, 252, 0.38)",
-        bgTop: "#361659",
-        bgBottom: "#170829",
-        swatch: "#9333EA",
-        confetti: ["#C084FC", "#E9D5FF", "#7E22CE", "#FFFFFF"],
-        funText: "Cor da realeza e dos rolês icônicos! Já pode mirar nas papelarias, nos doces de uva e nos mimos roxos que têm cara de presente pensado.",
-        ideas: [
-          { emoji: "💄", title: "Gloss ou Balm Roxo", desc: "Gloss uva, lip oil ou balm roxinho", url: "https://www.amazon.com.br/s?k=gloss+roxo+barato" },
-          { emoji: "🍇", title: "Fini Roxo / Bala de Uva", desc: "Tubes de uva, balas ou chicletes roxos", url: "https://lista.mercadolivre.com.br/bala-fini-uva" },
-          { emoji: "🖊️", title: "Caneta Roxa fofa", desc: "Caneta gel ou marca-texto roxo", url: "https://www.amazon.com.br/s?k=caneta+roxa+fofa" },
-          { emoji: "🔑", title: "Chaveiro Roxo", desc: "Chaveiro estiloso e econômico", url: "https://lista.mercadolivre.com.br/chaveiro-roxo" },
-          { emoji: "🍫", title: "Chocolate embalagem roxa", desc: "Milka, Diamante Negro ou Halls uva", url: "https://www.amazon.com.br/s?k=chocolate+milka" },
-          { emoji: "📓", title: "Caderninho ou Post-it Roxo", desc: "Item fofo de papelaria", url: "https://lista.mercadolivre.com.br/bloco-notas-roxo" }
-        ]
-      },
-      {
-        id: "amarelo",
-        name: "Amarelo",
-        accent: "#FFD43B",
-        accentSoft: "rgba(255, 212, 59, 0.35)",
-        bgTop: "#574006",
-        bgBottom: "#291E02",
-        swatch: "#FACC15",
-        confetti: ["#FFD43B", "#FFF3BF", "#EAB308", "#FFFFFF"],
-        funText: "Pura energia solar! Se brilhar de longe na prateleira e der vontade de sorrir (ou comer Fini de banana), já sabe que é a sua cor.",
-        ideas: [
-          { emoji: "🍌", title: "Fini Bananas (Amarelo)", desc: "O clássico absoluto da cor amarela!", url: "https://lista.mercadolivre.com.br/fini-bananas" },
-          { emoji: "💄", title: "Gloss ou Balm Amarelo", desc: "Lip balm de mel, baunilha ou brilho", url: "https://www.amazon.com.br/s?k=lip+balm+mel+amarelo" },
-          { emoji: "🖊️", title: "Caneta ou Marca-texto Amarelo", desc: "Caneta amarela fofa ou kit marca-texto", url: "https://www.amazon.com.br/s?k=caneta+amarela+fofa" },
-          { emoji: "🔑", title: "Chaveiro Amarelo", desc: "Chaveiro divertido (emoji, sol, bichinho)", url: "https://lista.mercadolivre.com.br/chaveiro-amarelo" },
-          { emoji: "🥜", title: "M&M Amarelo ou Doce", desc: "M&M amendoim, Ruffles ou balas", url: "https://www.amazon.com.br/s?k=mm+amarelo" },
-          { emoji: "🧦", title: "Meia ou Copo Amarelo", desc: "Presentinho alegre e barato", url: "https://lista.mercadolivre.com.br/meia-amarela" }
-        ]
-      },
-      {
-        id: "verde",
-        name: "Verde",
-        accent: "#4ADE80",
-        accentSoft: "rgba(74, 222, 128, 0.35)",
-        bgTop: "#0F4528",
-        bgBottom: "#062112",
-        swatch: "#22C55E",
-        confetti: ["#4ADE80", "#BBF7D0", "#16A34A", "#FFFFFF"],
-        funText: "Cor da sorte, do PIX caindo e de quem vai mandar muito bem! De balinha de maçã verde a itens fofos de papelaria, é super fácil de achar.",
-        ideas: [
-          { emoji: "🍏", title: "Fini Verde", desc: "Tubes Maçã Verde ou Minhocas cítricas", url: "https://lista.mercadolivre.com.br/fini-maca-verde" },
-          { emoji: "💄", title: "Gloss Verde Mágico / Menta", desc: "Aquele gloss verdinho que brilha muito", url: "https://www.amazon.com.br/s?k=gloss+verde+magico" },
-          { emoji: "🖊️", title: "Caneta Verde fofa", desc: "Caneta gel verdinha ou cacto", url: "https://www.amazon.com.br/s?k=caneta+verde+fofa" },
-          { emoji: "🔑", title: "Chaveiro Verde", desc: "Chaveiro de sapinho, trevo ou abacate", url: "https://lista.mercadolivre.com.br/chaveiro-verde" },
-          { emoji: "🌿", title: "Bala / Chiclete Verde", desc: "Halls menta, Trident ou Mentos verde", url: "https://www.amazon.com.br/s?k=halls+menta+verde" },
-          { emoji: "🥤", title: "Copo ou Garrafinha Verde", desc: "Prático e fácil de encontrar", url: "https://lista.mercadolivre.com.br/copo-verde-barato" }
-        ]
-      },
-      {
-        id: "laranja",
-        name: "Laranja",
-        accent: "#FF943B",
-        accentSoft: "rgba(255, 148, 59, 0.36)",
-        bgTop: "#5C2707",
-        bgBottom: "#2B1102",
-        swatch: "#F97316",
-        confetti: ["#FF943B", "#FED7AA", "#EA580C", "#FFFFFF"],
-        funText: "A cor mais animada da festa! Dica de ouro: salgadinho clássico, bala cítrica e itens de papelaria laranja sempre salvam e deixam tudo divertido.",
-        ideas: [
-          { emoji: "🍊", title: "Fini Laranja / Cítrico", desc: "Tubes cítrico, laranja ou tangerina", url: "https://lista.mercadolivre.com.br/fini-laranja" },
-          { emoji: "💄", title: "Lip Balm / Gloss Laranja", desc: "Brilho labial de pêssego ou tangerina", url: "https://www.amazon.com.br/s?k=lip+balm+pessego" },
-          { emoji: "🖊️", title: "Caneta Laranja fofa", desc: "Caneta gel ou marca-texto laranja", url: "https://www.amazon.com.br/s?k=caneta+laranja+fofa" },
-          { emoji: "🔑", title: "Chaveiro Laranja", desc: "Chaveiro criativo em tom laranja", url: "https://lista.mercadolivre.com.br/chaveiro-laranja" },
-          { emoji: "🍬", title: "Tic Tac ou Snack Laranja", desc: "Tic Tac laranja, Cheetos ou paçoca", url: "https://www.amazon.com.br/s?k=tic+tac+laranja" },
-          { emoji: "🕯️", title: "Copo ou Vela Laranja", desc: "Lembrancinha cheirosa ou útil", url: "https://lista.mercadolivre.com.br/copo-laranja-barato" }
-        ]
-      },
-      {
-        id: "preto",
-        name: "Preto",
-        accent: "#111116",
-        accentSoft: "rgba(255, 255, 255, 0.25)",
-        bgTop: "#2E313A",
-        bgBottom: "#14151A",
-        swatch: "#111115",
-        confetti: ["#111115", "#52525B", "#A1A1AA", "#FFFFFF"],
-        funText: "O pretinho básico nunca falha! Chique, estiloso e superfácil de montar — de Oreo e chocolate a acessórios que absolutamente todo mundo ama usar.",
-        ideas: [
-          { emoji: "🖤", title: "Gloss Preto / Lip Oil Dark", desc: "Tendência linda que fica super estiloso", url: "https://www.amazon.com.br/s?k=gloss+preto+barato" },
-          { emoji: "🍪", title: "Oreo ou Doce Preto", desc: "Oreo, Negresco, Halls preto ou Fini", url: "https://lista.mercadolivre.com.br/biscoito-oreo" },
-          { emoji: "🖊️", title: "Caneta Preta estilosa", desc: "Caneta gel preta bonita ou fofa", url: "https://www.amazon.com.br/s?k=caneta+preta+fofa+gel" },
-          { emoji: "🔑", title: "Chaveiro Preto", desc: "Chaveiro minimalista ou divertido", url: "https://lista.mercadolivre.com.br/chaveiro-preto" },
-          { emoji: "✨", title: "Presilha ou Piranha Preta", desc: "Clássico barato que sempre salva", url: "https://www.amazon.com.br/s?k=piranha+cabelo+preta" },
-          { emoji: "☕", title: "Caneca ou Meia Preta", desc: "Presente coringa que não tem erro", url: "https://lista.mercadolivre.com.br/caneca-preta-simples" }
-        ]
-      },
-      {
-        id: "branco",
-        name: "Branco",
-        accent: "#FFFFFF",
-        accentSoft: "rgba(255, 255, 255, 0.42)",
-        bgTop: "#5C6473",
-        bgBottom: "#353B46",
-        swatch: "#FFFFFF",
-        confetti: ["#FFFFFF", "#E2E8F0", "#CBD5E1", "#F8FAFC"],
-        funText: "Clean, elegante e estética impecável! Pensa em chocolate branco, marshmallow Fini e mimos branquinhos — vai ficar a coisa mais linda.",
-        ideas: [
-          { emoji: "☁️", title: "Marshmallow / Fini Branco", desc: "Fini Camping branco ou marshmallow", url: "https://lista.mercadolivre.com.br/marshmallow-fini-branco" },
-          { emoji: "💄", title: "Gloss Transparente / Branco", desc: "Brilho labial incolor ou perolado", url: "https://www.amazon.com.br/s?k=gloss+transparente+barato" },
-          { emoji: "🍫", title: "Chocolate Branco", desc: "Laka, Galak, Bis Branco ou Raffaello", url: "https://www.amazon.com.br/s?k=chocolate+branco+laka" },
-          { emoji: "🖊️", title: "Caneta Branca fofa", desc: "Caneta corpo branco de papelaria", url: "https://lista.mercadolivre.com.br/caneta-branca-fofa" },
-          { emoji: "🔑", title: "Chaveiro Branco", desc: "Chaveiro de nuvem, ursinho ou pérola", url: "https://www.amazon.com.br/s?k=chaveiro+branco" },
-          { emoji: "🕯️", title: "Vela Aromática ou Meia Branca", desc: "Mimo baratinho e super elegante", url: "https://lista.mercadolivre.com.br/vela-aromatica-branca" }
+    const GIFT_SUGGESTIONS = {
+      "Gabriel": {
+        quote: "Eu tava querendo um protetor solar de rosto, uma máscara de cabelo Reset da Eudora, regatas caneladas…",
+        items: [
+          {
+            emoji: "🧴",
+            title: "Protetor Solar de Rosto",
+            desc: "Protetor solar facial • Ver opções em nova aba",
+            url: "https://www.amazon.com.br/s?k=protetor+solar+facial"
+          },
+          {
+            emoji: "💆",
+            title: "Máscara de Cabelo Reset — Eudora",
+            desc: "Eudora Siàge / Reset • Ver opções em nova aba",
+            url: "https://lista.mercadolivre.com.br/mascara-cabelo-reset-eudora"
+          },
+          {
+            emoji: "👕",
+            title: "Regatas Caneladas",
+            desc: "Regata canelada • Ver opções em nova aba",
+            url: "https://lista.mercadolivre.com.br/regata-canelada-masculina"
+          }
         ]
       }
-    ];
+    };
 
     /* ============================================================
-       CODIFICAÇÃO OPACA DO LINK (SEM NOME NEM COR NA URL!)
-       - Usa 3 bytes de salt aleatório + stream XOR + checksum 16-bit
-       - Resultado: URL curta tipo ?c=k9M2pQ7xR4vL8nT1
+       CODIFICAÇÃO OPACA DO LINK (SEM NOMES NA URL!)
+       - Salt aleatório de 3 bytes + stream XOR + checksum 16-bit
+       - Formato do payload: [version=2, giverIndex, receiverIndex]
        ============================================================ */
-    const TOKEN_SECRET = 0x5F37A9C1;
+    const TOKEN_SECRET = 0x6B49C3E7;
+    const TOKEN_VERSION = 2;
 
     function keystreamByte(salt0, salt1, salt2, index) {
       let x = (TOKEN_SECRET ^ ((salt0 << 16) | (salt1 << 8) | salt2) ^ Math.imul(index + 1, 0x9E3779B1)) >>> 0;
@@ -1270,19 +1188,11 @@ Clica no seu link exclusivo abaixo para revelar (guarda segredo, hein 👀):
       return out;
     }
 
-    function encodeInviteToken(guestName, colorIndex) {
-      const encoder = new TextEncoder();
-      const nameBytes = encoder.encode(guestName);
+    function encodeInviteToken(giverIndex, receiverIndex) {
       const salt = new Uint8Array(3);
       crypto.getRandomValues(salt);
 
-      // Payload: [colorIndex, nameLength, ...nameBytes]
-      const plain = new Uint8Array(2 + nameBytes.length);
-      plain[0] = colorIndex & 0xFF;
-      plain[1] = nameBytes.length & 0xFF;
-      plain.set(nameBytes, 2);
-
-      // Checksum sobre salt + plain
+      const plain = new Uint8Array([TOKEN_VERSION, giverIndex & 0xFF, receiverIndex & 0xFF]);
       const checkInput = new Uint8Array(3 + plain.length);
       checkInput.set(salt, 0);
       checkInput.set(plain, 3);
@@ -1305,7 +1215,7 @@ Clica no seu link exclusivo abaixo para revelar (guarda segredo, hein 👀):
       try {
         if (!token || token.length < 8) return null;
         const raw = fromBase64Url(token);
-        if (raw.length < 8) return null;
+        if (raw.length !== 8) return null;
 
         const salt0 = raw[0], salt1 = raw[1], salt2 = raw[2];
         const decrypted = new Uint8Array(raw.length - 3);
@@ -1313,14 +1223,11 @@ Clica no seu link exclusivo abaixo para revelar (guarda segredo, hein 👀):
           decrypted[i] = raw[3 + i] ^ keystreamByte(salt0, salt1, salt2, i);
         }
 
-        const plainLen = decrypted.length - 2;
-        if (plainLen < 3) return null;
+        const plain = decrypted.slice(0, 3);
+        const gotC0 = decrypted[3];
+        const gotC1 = decrypted[4];
 
-        const plain = decrypted.slice(0, plainLen);
-        const gotC0 = decrypted[plainLen];
-        const gotC1 = decrypted[plainLen + 1];
-
-        const checkInput = new Uint8Array(3 + plainLen);
+        const checkInput = new Uint8Array(6);
         checkInput[0] = salt0;
         checkInput[1] = salt1;
         checkInput[2] = salt2;
@@ -1328,46 +1235,96 @@ Clica no seu link exclusivo abaixo para revelar (guarda segredo, hein 👀):
         const [expC0, expC1] = computeChecksum(checkInput);
         if (gotC0 !== expC0 || gotC1 !== expC1) return null;
 
-        const colorIndex = plain[0];
-        const nameLen = plain[1];
-        if (colorIndex >= COLORS.length || plainLen !== 2 + nameLen) return null;
+        const version = plain[0];
+        const giverIndex = plain[1];
+        const receiverIndex = plain[2];
+        if (
+          version !== TOKEN_VERSION ||
+          giverIndex >= GUESTS.length ||
+          receiverIndex >= GUESTS.length ||
+          giverIndex === receiverIndex
+        ) {
+          return null;
+        }
 
-        const name = new TextDecoder().decode(plain.slice(2));
-        if (!name.trim()) return null;
-
-        return { name, colorIndex, color: COLORS[colorIndex] };
+        return {
+          giverIndex,
+          receiverIndex,
+          giverName: GUESTS[giverIndex],
+          receiverName: GUESTS[receiverIndex]
+        };
       } catch {
         return null;
       }
     }
 
     /* ============================================================
-       CONFETE LEVE EM CANVAS
+       FOGOS DE ARTIFÍCIO + CONFETES ARCO-ÍRIS EM CANVAS
        ============================================================ */
-    function launchConfetti(palette) {
-      const canvas = document.getElementById("confetti-canvas");
+    const RAINBOW_PALETTE = [
+      "#ff5e7e",
+      "#ff9a3c",
+      "#ffd43b",
+      "#4ade80",
+      "#38bdf8",
+      "#a855f7",
+      "#ffffff"
+    ];
+
+    let fxAnimId = null;
+
+    function launchFireworksAndConfetti() {
+      const canvas = document.getElementById("fx-canvas");
       const ctx = canvas.getContext("2d");
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
 
-      const pieces = [];
-      const total = 120;
-      for (let i = 0; i < total; i++) {
-        const angle = (Math.random() * Math.PI * 2);
-        const speed = 4 + Math.random() * 10;
-        pieces.push({
+      if (fxAnimId) cancelAnimationFrame(fxAnimId);
+
+      const particles = [];
+
+      function spawnBurst(cx, cy, count, speedMax) {
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
+          const speed = 2.5 + Math.random() * speedMax;
+          particles.push({
+            type: "spark",
+            x: cx,
+            y: cy,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            size: 2.5 + Math.random() * 3.5,
+            color: RAINBOW_PALETTE[Math.floor(Math.random() * RAINBOW_PALETTE.length)],
+            alpha: 1,
+            decay: 0.011 + Math.random() * 0.01
+          });
+        }
+      }
+
+      // Confetes arco-íris no centro
+      for (let i = 0; i < 95; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 3.5 + Math.random() * 9.5;
+        particles.push({
+          type: "confetti",
           x: canvas.width / 2,
-          y: canvas.height * 0.42,
-          vx: Math.cos(angle) * speed * (0.7 + Math.random() * 0.7),
-          vy: Math.sin(angle) * speed - 4,
-          size: 5 + Math.random() * 7,
-          color: palette[i % palette.length],
+          y: canvas.height * 0.38,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 4.5,
+          size: 5 + Math.random() * 6,
+          color: RAINBOW_PALETTE[i % RAINBOW_PALETTE.length],
           rotation: Math.random() * 360,
           vRot: (Math.random() - 0.5) * 12,
           alpha: 1,
-          shape: Math.random() > 0.4 ? "rect" : "circle"
+          decay: 0.0075
         });
       }
+
+      // Rajadas de fogos de artifício escalonadas
+      spawnBurst(canvas.width * 0.5, canvas.height * 0.34, 48, 7.5);
+      setTimeout(() => spawnBurst(canvas.width * 0.24, canvas.height * 0.28, 38, 6.2), 260);
+      setTimeout(() => spawnBurst(canvas.width * 0.76, canvas.height * 0.26, 38, 6.2), 480);
+      setTimeout(() => spawnBurst(canvas.width * 0.52, canvas.height * 0.22, 42, 6.8), 760);
 
       let frames = 0;
       function tick() {
@@ -1375,39 +1332,54 @@ Clica no seu link exclusivo abaixo para revelar (guarda segredo, hein 👀):
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         let alive = 0;
 
-        for (const p of pieces) {
+        for (const p of particles) {
+          if (p.alpha <= 0) continue;
           p.x += p.vx;
           p.y += p.vy;
-          p.vy += 0.22; // gravidade
-          p.vx *= 0.985;
-          p.rotation += p.vRot;
-          if (frames > 75) p.alpha -= 0.016;
 
-          if (p.alpha > 0 && p.y < canvas.height + 40) {
-            alive++;
-            ctx.save();
-            ctx.globalAlpha = Math.max(0, p.alpha);
-            ctx.translate(p.x, p.y);
-            ctx.rotate((p.rotation * Math.PI) / 180);
-            ctx.fillStyle = p.color;
-            if (p.shape === "rect") {
-              ctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.6);
-            } else {
+          if (p.type === "spark") {
+            p.vx *= 0.965;
+            p.vy *= 0.965;
+            p.vy += 0.08;
+            p.alpha -= p.decay;
+            if (p.alpha > 0) {
+              alive++;
+              ctx.save();
+              ctx.globalAlpha = Math.max(0, p.alpha);
+              ctx.fillStyle = p.color;
+              ctx.shadowColor = p.color;
+              ctx.shadowBlur = 10;
               ctx.beginPath();
-              ctx.arc(0, 0, p.size * 0.4, 0, Math.PI * 2);
+              ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
               ctx.fill();
+              ctx.restore();
             }
-            ctx.restore();
+          } else {
+            p.vy += 0.2;
+            p.vx *= 0.985;
+            p.rotation += p.vRot;
+            if (frames > 70) p.alpha -= p.decay;
+            if (p.alpha > 0 && p.y < canvas.height + 40) {
+              alive++;
+              ctx.save();
+              ctx.globalAlpha = Math.max(0, p.alpha);
+              ctx.translate(p.x, p.y);
+              ctx.rotate((p.rotation * Math.PI) / 180);
+              ctx.fillStyle = p.color;
+              ctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.6);
+              ctx.restore();
+            }
           }
         }
 
-        if (alive > 0 && frames < 210) {
-          requestAnimationFrame(tick);
+        if (alive > 0 && frames < 260) {
+          fxAnimId = requestAnimationFrame(tick);
         } else {
           ctx.clearRect(0, 0, canvas.width, canvas.height);
+          fxAnimId = null;
         }
       }
-      requestAnimationFrame(tick);
+      fxAnimId = requestAnimationFrame(tick);
     }
 
     /* ============================================================
@@ -1451,84 +1423,104 @@ Clica no seu link exclusivo abaixo para revelar (guarda segredo, hein 👀):
     }
 
     /* ============================================================
-       TELA DE REVELAÇÃO DO CONVIDADO
+       TELA DE REVELAÇÃO DO AMIGO SECRETO
        ============================================================ */
     function initRevealView(invite) {
-      const { name, color } = invite;
-      document.title = "Festa da Cor ✨";
+      const { giverName, receiverName } = invite;
+      document.title = "Amigo Secreto 🎁";
 
       document.getElementById("view-reveal").classList.remove("hidden");
-      document.getElementById("pre-guest-name").textContent = name;
+      document.getElementById("pre-guest-name").textContent = giverName;
+      document.getElementById("revealed-giver-name").textContent = giverName;
+      document.getElementById("revealed-friend-name").textContent = receiverName;
+      document.getElementById("rule-friend-name").textContent = receiverName;
 
-      // Preenche os dados revelados (ainda ocultos até clicar)
-      document.getElementById("revealed-guest-name").textContent = name;
-      document.getElementById("revealed-color-name").textContent = color.name;
-      document.getElementById("revealed-fun-text").textContent = color.funText;
-      document.getElementById("suggestions-color-inline").textContent = color.name;
+      // Renderiza sugestões apenas se o amigo sorteado já deu sugestões
+      const suggestionsContainer = document.getElementById("suggestions-content");
+      const friendSuggestions = GIFT_SUGGESTIONS[receiverName];
 
-      // Renderiza os cards de sugestões com target="_blank"
-      const grid = document.getElementById("suggestions-grid");
-      grid.innerHTML = "";
-      color.ideas.forEach((idea) => {
-        const a = document.createElement("a");
-        a.className = "idea-card";
-        a.href = idea.url;
-        a.target = "_blank";
-        a.rel = "noopener noreferrer";
-        a.innerHTML = `
-          <div class="idea-emoji" aria-hidden="true">${idea.emoji}</div>
-          <div class="idea-body">
-            <div class="idea-title">${idea.title}</div>
-            <div class="idea-sub">${idea.desc}</div>
+      if (friendSuggestions && Array.isArray(friendSuggestions.items) && friendSuggestions.items.length > 0) {
+        const quoteHtml = friendSuggestions.quote
+          ? `<div class="friend-quote-box">“${friendSuggestions.quote}”</div>`
+          : "";
+
+        const cardsHtml = friendSuggestions.items.map((item) => `
+          <a class="idea-card" href="${item.url}" target="_blank" rel="noopener noreferrer">
+            <div class="idea-emoji" aria-hidden="true">${item.emoji}</div>
+            <div class="idea-body">
+              <div class="idea-title">${item.title}</div>
+              <div class="idea-sub">${item.desc}</div>
+            </div>
+            <span class="idea-arrow" aria-hidden="true">↗</span>
+          </a>
+        `).join("");
+
+        suggestionsContainer.innerHTML = `
+          <div class="suggestions-header">
+            <h2>Sugestões de presente de ${receiverName} 💡</h2>
+            <p>Clique em qualquer item abaixo para ver opções em uma nova aba (lembrando: valor mínimo de R$ 50,00).</p>
           </div>
-          <span class="idea-arrow" aria-hidden="true">↗</span>
+          ${quoteHtml}
+          <div class="suggestions-grid">${cardsHtml}</div>
         `;
-        grid.appendChild(a);
-      });
+      } else {
+        suggestionsContainer.innerHTML = `
+          <div class="suggestions-header">
+            <h2>Sugestões de presente 🎁</h2>
+          </div>
+          <div class="no-suggestions-card">
+            <div class="empty-icon" aria-hidden="true">💭</div>
+            <h3>${receiverName} não tem nenhuma sugestão de presente</h3>
+            <p>
+              Esse amigo ainda não deixou nenhuma dica do que quer ganhar.
+              Use a criatividade para surpreender — lembrando que o valor mínimo do presente é de <strong>R$ 50,00</strong>!
+            </p>
+          </div>
+        `;
+      }
 
-      const revealBtn = document.getElementById("btn-reveal");
-      revealBtn.addEventListener("click", () => {
-        // Aplica tema da cor (fundo mais escuro + destaque na cor)
-        document.documentElement.style.setProperty("--bg-top", color.bgTop);
-        document.documentElement.style.setProperty("--bg-bottom", color.bgBottom);
-        document.documentElement.style.setProperty("--accent", color.accent);
-        document.documentElement.style.setProperty("--accent-soft", color.accentSoft);
-        document.body.classList.add(`theme-${color.id}`);
-
+      document.getElementById("btn-reveal").addEventListener("click", () => {
         document.getElementById("pre-reveal-stage").classList.add("hidden");
         document.getElementById("revealed-stage").classList.remove("hidden");
         window.scrollTo({ top: 0, behavior: "instant" });
+        launchFireworksAndConfetti();
+      });
 
-        launchConfetti(color.confetti);
+      document.getElementById("btn-replay-fx").addEventListener("click", () => {
+        launchFireworksAndConfetti();
       });
     }
 
     /* ============================================================
        PAINEL ADMIN (COM SENHA)
        ============================================================ */
-    const STORAGE_KEY = "festa_da_cor_admin_v1";
-    const AUTH_SESSION_KEY = "festa_da_cor_admin_auth";
+    const STORAGE_KEY = "amigo_secreto_admin_v1";
+    const AUTH_SESSION_KEY = "amigo_secreto_admin_auth";
 
     let adminState = {
-      assignments: [], // [{ name, colorIndex, token, sent }]
+      assignments: [], // [{ giverIndex, receiverIndex, token, sent }]
       messageTemplate: DEFAULT_MESSAGE_TEMPLATE,
       baseUrl: "",
       hideSpoilers: false
     };
 
     function getDefaultBaseUrl() {
-      const clean = window.location.href.split("?")[0].split("#")[0];
-      return clean;
+      return window.location.href.split("?")[0].split("#")[0];
     }
 
+    // Sorteio de ciclo único: ninguém tira a si mesmo e todos tiram alguém único
     function createFreshAssignments() {
-      const indices = secureShuffle(COLORS.map((_, i) => i));
-      return GUESTS.map((name, idx) => {
-        const colorIndex = indices[idx % indices.length];
+      const order = secureShuffle(GUESTS.map((_, i) => i));
+      const receiverByGiver = new Array(GUESTS.length);
+      for (let i = 0; i < order.length; i++) {
+        receiverByGiver[order[i]] = order[(i + 1) % order.length];
+      }
+      return GUESTS.map((_, giverIndex) => {
+        const receiverIndex = receiverByGiver[giverIndex];
         return {
-          name,
-          colorIndex,
-          token: encodeInviteToken(name, colorIndex),
+          giverIndex,
+          receiverIndex,
+          token: encodeInviteToken(giverIndex, receiverIndex),
           sent: false
         };
       });
@@ -1539,7 +1531,11 @@ Clica no seu link exclusivo abaixo para revelar (guarda segredo, hein 👀):
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed.assignments) && parsed.assignments.length === GUESTS.length) {
+          if (
+            Array.isArray(parsed.assignments) &&
+            parsed.assignments.length === GUESTS.length &&
+            typeof parsed.assignments[0].receiverIndex === "number"
+          ) {
             adminState = {
               assignments: parsed.assignments,
               messageTemplate: parsed.messageTemplate || DEFAULT_MESSAGE_TEMPLATE,
@@ -1587,20 +1583,21 @@ Clica no seu link exclusivo abaixo para revelar (guarda segredo, hein 👀):
         `Enviados: ${sentCount} / ${adminState.assignments.length}`;
 
       const toggleBtn = document.getElementById("btn-toggle-spoiler");
-      toggleBtn.textContent = adminState.hideSpoilers ? "👁️ Mostrar cores" : "🙈 Ocultar cores";
+      toggleBtn.textContent = adminState.hideSpoilers ? "👁️ Mostrar sorteados" : "🙈 Ocultar sorteados";
 
-      // Conta quantas vezes cada cor está em uso (para avisar caso troque manualmente)
-      const colorCounts = {};
+      // Verifica duplicatas caso tenha sido editado manualmente
+      const receiverCounts = {};
       adminState.assignments.forEach((a) => {
-        colorCounts[a.colorIndex] = (colorCounts[a.colorIndex] || 0) + 1;
+        receiverCounts[a.receiverIndex] = (receiverCounts[a.receiverIndex] || 0) + 1;
       });
 
       adminState.assignments.forEach((item, idx) => {
-        const color = COLORS[item.colorIndex];
-        const isDuplicateColor = colorCounts[item.colorIndex] > 1;
+        const giverName = GUESTS[item.giverIndex];
+        const receiverName = GUESTS[item.receiverIndex];
+        const isDuplicateReceiver = receiverCounts[item.receiverIndex] > 1;
         const inviteUrl = buildInviteUrl(item.token);
         const testLocalUrl = `${getDefaultBaseUrl()}?c=${item.token}`;
-        const personalMsg = buildPersonalMessage(item.name, inviteUrl);
+        const personalMsg = buildPersonalMessage(giverName, inviteUrl);
         const waUrl = `https://wa.me/?text=${encodeURIComponent(personalMsg)}`;
 
         const card = document.createElement("article");
@@ -1608,34 +1605,40 @@ Clica no seu link exclusivo abaixo para revelar (guarda segredo, hein 👀):
 
         const spoilerClass = adminState.hideSpoilers ? "spoiler-hidden" : "";
 
-        // Options do seletor de cor manual
-        const colorOptions = COLORS.map((c, cIdx) =>
-          `<option value="${cIdx}" ${cIdx === item.colorIndex ? "selected" : ""}>${c.name}</option>`
-        ).join("");
+        // Opções de quem pode tirar (exclui a própria pessoa!)
+        const receiverOptions = GUESTS.map((name, rIdx) => {
+          if (rIdx === item.giverIndex) return "";
+          return `<option value="${rIdx}" ${rIdx === item.receiverIndex ? "selected" : ""}>${name}</option>`;
+        }).join("");
 
-        const dupWarningHtml = isDuplicateColor && !adminState.hideSpoilers
-          ? `<div style="font-size:0.76rem; color:#fde68a;">⚠️ Atenção: esta cor também está com outra pessoa.</div>`
+        const dupWarningHtml = isDuplicateReceiver && !adminState.hideSpoilers
+          ? `<div style="font-size:0.76rem; color:#fde68a;">⚠️ Atenção: ${receiverName} foi sorteado(a) por mais de uma pessoa.</div>`
           : "";
+
+        const hasSuggestionsTag = GIFT_SUGGESTIONS[receiverName]
+          ? `<span style="font-size:0.74rem; color:#86efac;">✓ ${receiverName} tem sugestões</span>`
+          : `<span style="font-size:0.74rem; color:rgba(255,255,255,0.45);">Sem sugestões</span>`;
 
         card.innerHTML = `
           <div class="friend-header">
-            <div class="friend-name">${item.name}</div>
+            <div class="friend-name">${giverName}</div>
             <label class="sent-toggle">
               <input type="checkbox" data-action="toggle-sent" data-idx="${idx}" ${item.sent ? "checked" : ""} />
               <span>${item.sent ? "Enviado ✓" : "Marcar enviado"}</span>
             </label>
           </div>
 
-          <div class="friend-color-row">
-            <div class="color-pill-admin ${spoilerClass}">
-              <span class="mini-dot" style="background:${color.swatch}"></span>
-              <span>${color.name}</span>
+          <div class="friend-match-row">
+            <div class="match-pill-admin ${spoilerClass}">
+              <span>🎁 Tirou:</span>
+              <span class="rainbow-text">${receiverName}</span>
             </div>
-            <select class="select ${spoilerClass}" data-action="change-color" data-idx="${idx}" style="padding:0.42rem 0.65rem; font-size:0.8rem;" title="Trocar cor manualmente">
-              ${colorOptions}
+            <select class="select ${spoilerClass}" data-action="change-receiver" data-idx="${idx}" style="padding:0.42rem 0.65rem; font-size:0.8rem;" title="Trocar amigo sorteado manualmente">
+              ${receiverOptions}
             </select>
             <button class="btn btn-sm" type="button" data-action="regen-token" data-idx="${idx}" title="Gerar novo código aleatório na URL">🔄</button>
           </div>
+          <div class="${spoilerClass}">${hasSuggestionsTag}</div>
           ${dupWarningHtml}
 
           <div class="url-box">${inviteUrl}</div>
@@ -1665,39 +1668,33 @@ Clica no seu link exclusivo abaixo para revelar (guarda segredo, hein 👀):
     function openAdminPanel() {
       document.getElementById("view-admin-login").classList.add("hidden");
       document.getElementById("view-admin-panel").classList.remove("hidden");
-      document.title = "Admin — Festa da Cor";
+      document.title = "Admin — Amigo Secreto";
 
       loadAdminState();
 
-      // Mostra aviso se aberto via file://
       const isLocalFile = window.location.protocol === "file:";
       const warningEl = document.getElementById("local-file-warning");
       if (isLocalFile) {
         warningEl.classList.remove("hidden");
       } else {
         warningEl.classList.add("hidden");
-        // Se estava salvo com file:// mas agora abriu online, atualiza automaticamente!
         if (!adminState.baseUrl || adminState.baseUrl.startsWith("file://")) {
           adminState.baseUrl = getDefaultBaseUrl();
           saveAdminState();
         }
       }
 
-      const baseUrlInput = document.getElementById("base-url-input");
-      const templateInput = document.getElementById("message-template-input");
-      baseUrlInput.value = adminState.baseUrl;
-      templateInput.value = adminState.messageTemplate;
+      document.getElementById("base-url-input").value = adminState.baseUrl;
+      document.getElementById("message-template-input").value = adminState.messageTemplate;
 
       renderAdminFriends();
     }
 
     function bindAdminEvents() {
-      // Voltar à página inicial (funciona tanto online quanto em file://)
       document.getElementById("btn-back-home").addEventListener("click", () => {
         window.location.href = getDefaultBaseUrl();
       });
 
-      // Login form
       const loginForm = document.getElementById("admin-login-form");
       loginForm.addEventListener("submit", (e) => {
         e.preventDefault();
@@ -1715,28 +1712,24 @@ Clica no seu link exclusivo abaixo para revelar (guarda segredo, hein 👀):
         }
       });
 
-      // Logout
       document.getElementById("btn-admin-logout").addEventListener("click", () => {
         sessionStorage.removeItem(AUTH_SESSION_KEY);
         document.getElementById("view-admin-panel").classList.add("hidden");
         document.getElementById("view-admin-login").classList.remove("hidden");
       });
 
-      // URL base
       document.getElementById("base-url-input").addEventListener("input", (e) => {
         adminState.baseUrl = e.target.value;
         saveAdminState();
         renderAdminFriends();
       });
 
-      // Template da mensagem
       document.getElementById("message-template-input").addEventListener("input", (e) => {
         adminState.messageTemplate = e.target.value;
         saveAdminState();
         renderAdminFriends();
       });
 
-      // Restaurar template padrão
       document.getElementById("btn-reset-template").addEventListener("click", () => {
         adminState.messageTemplate = DEFAULT_MESSAGE_TEMPLATE;
         document.getElementById("message-template-input").value = DEFAULT_MESSAGE_TEMPLATE;
@@ -1745,41 +1738,38 @@ Clica no seu link exclusivo abaixo para revelar (guarda segredo, hein 👀):
         showToast("Mensagem padrão restaurada!");
       });
 
-      // Toggle anti-spoiler
       document.getElementById("btn-toggle-spoiler").addEventListener("click", () => {
         adminState.hideSpoilers = !adminState.hideSpoilers;
         saveAdminState();
         renderAdminFriends();
       });
 
-      // Sortear novamente para todos
       document.getElementById("btn-reshuffle-all").addEventListener("click", () => {
         const hasSent = adminState.assignments.some((a) => a.sent);
         const msg = hasSent
-          ? "Você já marcou alguns links como enviados. Deseja realmente fazer um NOVO sorteio para todos?"
-          : "Sortear novas cores aleatórias e gerar novos links para todos os amigos?";
+          ? "Você já marcou alguns links como enviados. Deseja realmente fazer um NOVO sorteio do Amigo Secreto?"
+          : "Sortear novos pares do Amigo Secreto e gerar novos links para todos?";
         if (!confirm(msg)) return;
 
         adminState.assignments = createFreshAssignments();
         saveAdminState();
         renderAdminFriends();
-        showToast("🎲 Novas cores sorteadas com sucesso!");
+        showToast("🎲 Novo sorteio do Amigo Secreto realizado!");
       });
 
-      // Copiar resumo de backup
       document.getElementById("btn-copy-backup").addEventListener("click", () => {
         const lines = adminState.assignments.map((item) => {
-          const color = COLORS[item.colorIndex].name;
+          const giver = GUESTS[item.giverIndex];
+          const receiver = GUESTS[item.receiverIndex];
           const url = buildInviteUrl(item.token);
-          return `${item.name} (${color}): ${url}`;
+          return `${giver} tirou ${receiver}: ${url}`;
         });
         copyToClipboard(
-          `🎨 RESUMO — FESTA DA COR\n\n${lines.join("\n")}`,
+          `🎁 RESUMO — AMIGO SECRETO\n\n${lines.join("\n")}`,
           "Resumo completo copiado!"
         );
       });
 
-      // Delegação de eventos nos cards dos amigos
       const friendsList = document.getElementById("friends-list");
       friendsList.addEventListener("click", (e) => {
         const btn = e.target.closest("[data-action]");
@@ -1789,18 +1779,20 @@ Clica no seu link exclusivo abaixo para revelar (guarda segredo, hein 👀):
         const item = adminState.assignments[idx];
         if (!item) return;
 
+        const giverName = GUESTS[item.giverIndex];
+
         if (action === "copy-msg") {
           const url = buildInviteUrl(item.token);
-          const msg = buildPersonalMessage(item.name, url);
-          copyToClipboard(msg, `Mensagem de ${item.name} copiada!`);
+          const msg = buildPersonalMessage(giverName, url);
+          copyToClipboard(msg, `Mensagem de ${giverName} copiada!`);
         } else if (action === "copy-link") {
           const url = buildInviteUrl(item.token);
-          copyToClipboard(url, `Link de ${item.name} copiado!`);
+          copyToClipboard(url, `Link de ${giverName} copiado!`);
         } else if (action === "regen-token") {
-          item.token = encodeInviteToken(item.name, item.colorIndex);
+          item.token = encodeInviteToken(item.giverIndex, item.receiverIndex);
           saveAdminState();
           renderAdminFriends();
-          showToast(`Novo link gerado para ${item.name}!`);
+          showToast(`Novo link gerado para ${giverName}!`);
         }
       });
 
@@ -1812,16 +1804,18 @@ Clica no seu link exclusivo abaixo para revelar (guarda segredo, hein 👀):
         const item = adminState.assignments[idx];
         if (!item) return;
 
+        const giverName = GUESTS[item.giverIndex];
+
         if (action === "toggle-sent") {
           item.sent = target.checked;
           saveAdminState();
           renderAdminFriends();
-        } else if (action === "change-color") {
-          item.colorIndex = Number(target.value);
-          item.token = encodeInviteToken(item.name, item.colorIndex);
+        } else if (action === "change-receiver") {
+          item.receiverIndex = Number(target.value);
+          item.token = encodeInviteToken(item.giverIndex, item.receiverIndex);
           saveAdminState();
           renderAdminFriends();
-          showToast(`Cor de ${item.name} atualizada e novo link gerado!`);
+          showToast(`Sorteado de ${giverName} atualizado e novo link gerado!`);
         }
       });
     }
@@ -1832,7 +1826,7 @@ Clica no seu link exclusivo abaixo para revelar (guarda segredo, hein 👀):
         openAdminPanel();
       } else {
         document.getElementById("view-admin-login").classList.remove("hidden");
-        document.title = "Login Admin — Festa da Cor";
+        document.title = "Login Admin — Amigo Secreto";
         setTimeout(() => document.getElementById("admin-password-input").focus(), 50);
       }
     }
