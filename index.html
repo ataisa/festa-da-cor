@@ -966,6 +966,129 @@
       color: #ffffff;
     }
 
+    /* Pesquisador de ideias de presentes no Admin */
+    .idea-search-box {
+      margin-top: 1rem;
+      padding: 1rem;
+      border-radius: 14px;
+      background: rgba(56, 189, 248, 0.07);
+      border: 1px solid rgba(56, 189, 248, 0.24);
+    }
+
+    .idea-search-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: #e0f2fe;
+      margin-bottom: 0.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .idea-search-desc {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 0.7rem;
+      line-height: 1.45;
+    }
+
+    .idea-search-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .idea-search-controls .input {
+      flex: 1 1 240px;
+    }
+
+    .idea-search-controls .select {
+      width: auto;
+      min-width: 148px;
+    }
+
+    .idea-search-results-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-top: 0.9rem;
+      margin-bottom: 0.65rem;
+      font-size: 0.82rem;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .idea-search-results {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+      gap: 0.65rem;
+    }
+
+    .search-result-card {
+      background: rgba(0, 0, 0, 0.32);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 13px;
+      padding: 0.82rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .search-result-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+    }
+
+    .search-result-emoji {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+
+    .search-result-name {
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: #ffffff;
+      line-height: 1.3;
+    }
+
+    .search-result-sub {
+      font-size: 0.75rem;
+      color: rgba(255, 255, 255, 0.6);
+      margin-top: 0.15rem;
+      line-height: 1.35;
+    }
+
+    .search-result-actions {
+      display: flex;
+      gap: 0.45rem;
+      margin-top: auto;
+    }
+
+    .search-result-actions .btn {
+      flex: 1;
+      padding: 0.45rem 0.6rem;
+      font-size: 0.77rem;
+    }
+
+    .btn-added {
+      background: rgba(74, 222, 128, 0.16);
+      border-color: rgba(74, 222, 128, 0.4);
+      color: #86efac;
+    }
+
     .publish-bar {
       background: rgba(168, 85, 247, 0.09);
       border: 1px solid rgba(168, 85, 247, 0.28);
@@ -1252,7 +1375,7 @@
         <div class="suggestion-editor-head">
           <h3>Editando: <span id="suggestion-selected-name" class="rainbow-text">Gabriel</span></h3>
           <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
-            <button id="btn-add-suggestion-item" class="btn btn-sm" type="button">➕ Adicionar presente</button>
+            <button id="btn-add-suggestion-item" class="btn btn-sm" type="button">➕ Adicionar presente manual</button>
             <button id="btn-clear-guest-suggestions" class="btn btn-danger btn-sm" type="button">Limpar sugestões deste amigo</button>
           </div>
         </div>
@@ -1262,8 +1385,47 @@
           id="suggestion-quote-input"
           class="textarea"
           style="min-height:74px;"
-          placeholder="Ex.: Eu tava querendo um protetor solar de rosto, uma máscara de cabelo..."
+          placeholder="Ex.: Qualquer coisa do Palmeiras, ou protetor solar de rosto..."
         ></textarea>
+
+        <!-- Pesquisador inteligente de sugestões -->
+        <div class="idea-search-box">
+          <div class="idea-search-title">
+            <span>🔍 Pesquisador de sugestões de presente</span>
+            <button id="btn-search-from-quote" class="btn btn-sm hidden" type="button">
+              ✨ Pesquisar pela frase acima
+            </button>
+          </div>
+          <p class="idea-search-desc">
+            Digite o que o amigo pediu ou gosta (ex.: <em>“qualquer coisa do Palmeiras”</em>, <em>“Harry Potter”</em>, <em>“café”</em>, <em>“skincare”</em>) para gerar ideias com links prontos — e clique em <strong>➕ Adicionar</strong> nas que gostar!
+          </p>
+          <div class="idea-search-controls">
+            <input
+              id="idea-search-input"
+              class="input"
+              type="text"
+              placeholder="Ex.: qualquer coisa do Palmeiras..."
+            />
+            <select id="idea-search-store" class="select" title="Loja para os links gerados">
+              <option value="ml">🛒 Mercado Livre</option>
+              <option value="amazon">📦 Amazon</option>
+              <option value="shopee">🛍️ Shopee</option>
+            </select>
+            <button id="btn-run-idea-search" class="btn btn-primary btn-sm" type="button">
+              🔍 Pesquisar ideias
+            </button>
+          </div>
+          <div id="idea-search-results-wrap" class="hidden">
+            <div class="idea-search-results-head">
+              <span id="idea-search-summary"></span>
+              <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+                <button id="btn-add-all-searched" class="btn btn-sm" type="button">➕ Adicionar todas</button>
+                <button id="btn-clear-search-results" class="btn btn-sm" type="button">Fechar</button>
+              </div>
+            </div>
+            <div id="idea-search-results" class="idea-search-results"></div>
+          </div>
+        </div>
 
         <div id="suggestion-items-list" class="suggestion-items-list"></div>
       </div>
@@ -1486,6 +1648,269 @@ Amigo Secreto! Clique aqui no link para saber qual amigo você tirou (guarda seg
     function buildAmazonUrl(term) {
       const q = encodeURIComponent(String(term || "").trim());
       return q ? `https://www.amazon.com.br/s?k=${q}` : "https://www.amazon.com.br/";
+    }
+
+    function buildShopeeUrl(term) {
+      const q = encodeURIComponent(String(term || "").trim());
+      return q ? `https://shopee.com.br/search?keyword=${q}` : "https://shopee.com.br/";
+    }
+
+    function buildStoreUrl(store, term) {
+      if (store === "amazon") return buildAmazonUrl(term);
+      if (store === "shopee") return buildShopeeUrl(term);
+      return buildMercadoLivreUrl(term);
+    }
+
+    function getStoreLabel(store) {
+      if (store === "amazon") return "Amazon";
+      if (store === "shopee") return "Shopee";
+      return "Mercado Livre";
+    }
+
+    /* ============================================================
+       PESQUISADOR INTELIGENTE DE IDEIAS DE PRESENTES
+       - Extrai o tema da frase (ex.: "hugo quer qualquer coisa do palmeiras" -> "Palmeiras")
+       - Gera ideias prontas com links reais da loja escolhida
+       ============================================================ */
+    function normalizeText(str) {
+      return String(str || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase();
+    }
+
+    function capitalizeTopic(str) {
+      const minor = new Set(["de", "da", "do", "das", "dos", "e", "em", "para", "com", "a", "o"]);
+      return str
+        .trim()
+        .split(/\s+/)
+        .map((word, idx) => {
+          const low = word.toLowerCase();
+          if (idx > 0 && minor.has(low)) return low;
+          return low.charAt(0).toUpperCase() + low.slice(1);
+        })
+        .join(" ");
+    }
+
+    function extractGiftTopic(rawQuery) {
+      let text = String(rawQuery || "").trim().replace(/[?!.…]+$/g, "").trim();
+      if (!text) return { topic: "", prep: "de" };
+
+      // Remove prefixo com nome de amigo se existir (ex: "hugo quer ...")
+      const guestPattern = new RegExp(`^(${GUESTS.join("|")})\\b\\s*`, "i");
+      text = text.replace(guestPattern, "").trim();
+
+      // Remove verbos e preenchimentos comuns no começo da frase
+      const fillers = [
+        /^(eu\s+)?(tava|estava|to|tô|estou)?\s*(querendo|quer|queria|gosta|gostaria|ama|adora|curte|pediu|aceita)\s+/i,
+        /^(ganhar|um|uma|uns|umas|presente|presentes|algo|alguma\s+coisa|qualquer\s+coisa|coisas|itens|produtos)\s+/i,
+        /^(relacionado|relacionados|sobre|tipo|estilo|tema)\s+/i
+      ];
+
+      let prev = "";
+      while (prev !== text) {
+        prev = text;
+        for (const rx of fillers) {
+          text = text.replace(rx, "").trim();
+        }
+      }
+
+      // Captura preposição inicial se sobrou ("do Palmeiras", "da Hello Kitty", "de café")
+      let prep = "de";
+      const prepMatch = text.match(/^(do|da|dos|das|de|no|na)\s+(.+)$/i);
+      if (prepMatch) {
+        const p = prepMatch[1].toLowerCase();
+        prep = p === "no" ? "do" : p === "na" ? "da" : p;
+        text = prepMatch[2].trim();
+      }
+
+      const topic = capitalizeTopic(text);
+      return { topic, prep };
+    }
+
+    function generateGiftIdeas(rawQuery, store) {
+      const { topic, prep } = extractGiftTopic(rawQuery);
+      if (!topic) return { topic: "", ideas: [] };
+
+      const norm = normalizeText(topic);
+      const storeName = getStoreLabel(store);
+      const withPrep = `${prep} ${topic}`;
+
+      const make = (emoji, title, desc, searchTerm) => ({
+        emoji,
+        title,
+        desc: `${desc} • ${storeName}`,
+        url: buildStoreUrl(store, searchTerm)
+      });
+
+      // 1. Times de futebol / esportes
+      const teamsRx = /(palmeiras|corinthians|flamengo|sao paulo|santos|gremio|internacional|inter|vasco|botafogo|fluminense|cruzeiro|atletico|bahia|fortaleza|athletico|real madrid|barcelona|selecao|futebol|nba|basquete|formula 1|f1|volei)/;
+      if (teamsRx.test(norm)) {
+        const p = prep === "de" ? "do" : prep;
+        const label = `${p} ${topic}`;
+        return {
+          topic,
+          category: "Esporte / Time",
+          ideas: [
+            make("👕", `Camisa / Camiseta ${label}`, "Clássico certeiro para torcedores", `camiseta ${topic} oficial`),
+            make("🥤", `Copo Térmico ${label}`, "Super útil e fácil de acertar", `copo termico ${topic}`),
+            make("☕", `Caneca Oficial ${label}`, "Presente clássico e estiloso", `caneca ${topic} oficial`),
+            make("🧢", `Boné ${label}`, "Acessório que todo fã usa", `bone ${topic}`),
+            make("🎒", `Necessaire ou Mochila ${label}`, "Prático para o dia a dia", `necessaire ${topic}`),
+            make("🛋️", `Almofada ou Chinelo ${label}`, "Confortável e temático", `chinelo ${topic}`)
+          ]
+        };
+      }
+
+      // 2. Beleza / Skincare / Cabelo / Perfume
+      const beautyRx = /(skincare|maquiagem|make|protetor|gloss|batom|perfume|hidratante|eudora|boticario|natura|cabelo|mascara|shampoo|creme|serum|unha|esmalte|body splash|beleza|cosmetico)/;
+      if (beautyRx.test(norm)) {
+        return {
+          topic,
+          category: "Beleza & Cuidados",
+          ideas: [
+            make("🧴", `Kit ${topic}`, "Opções bem avaliadas na faixa de R$ 50+", `kit ${topic}`),
+            make("✨", `${topic} — Mais vendidos`, "Escolhas populares para presente", `${topic} presente`),
+            make("🌸", `Body Splash ou Perfume`, "Ótima opção na faixa do Amigo Secreto", `body splash ${topic}`),
+            make("💆", `Máscara / Hidratante ${topic}`, "Cuidado diário que todo mundo ama", `hidratante ${topic}`),
+            make("👝", `Necessaire + ${topic}`, "Combinação prática e elegante", `necessaire maquiagem skincare`),
+            make("💄", `Gloss / Lip Oil`, "Mimo queridinho para complementar", `gloss lip oil presente`)
+          ]
+        };
+      }
+
+      // 3. Geek / Anime / Personagens / Séries / Games
+      const geekRx = /(harry potter|stitch|hello kitty|naruto|one piece|anime|dragon ball|pokemon|marvel|star wars|disney|stranger things|gamer|playstation|xbox|nintendo|lego|funko|barbie|sanrio|kuromi|snoopy|friends|the office|senhor dos aneis|batman|homem aranha|spider)/;
+      if (geekRx.test(norm)) {
+        return {
+          topic,
+          category: "Geek & Cultura Pop",
+          ideas: [
+            make("🧸", `Funko Pop ou Pelúcia ${withPrep}`, "Item colecionável incrível", `funko pop pelucia ${topic}`),
+            make("☕", `Caneca 3D / Temática ${withPrep}`, "Clássico criativo de presente", `caneca 3d ${topic}`),
+            make("👕", `Camiseta Estampada ${withPrep}`, "Estilosa e fácil de agradar", `camiseta ${topic}`),
+            make("💡", `Luminária LED ${withPrep}`, "Decoração super diferenciada", `luminaria ${topic}`),
+            make("🥤", `Copo Térmico / Garrafa ${withPrep}`, "Útil no trabalho e nos estudos", `copo termico ${topic}`),
+            make("🖼️", `Quadro ou Almofada ${withPrep}`, "Para deixar o quarto com a cara do tema", `almofada ${topic}`)
+          ]
+        };
+      }
+
+      // 4. Café / Bebidas / Churrasco / Doces
+      const foodRx = /(cafe|vinho|cerveja|churrasco|chocolate|doce|cozinha|cha|drink|gin|stanley|whisky|gourmet|cacau)/;
+      if (foodRx.test(norm)) {
+        return {
+          topic,
+          category: "Gastronomia & Bebidas",
+          ideas: [
+            make("🎁", `Kit Presente ${withPrep}`, "Combinação pronta para surpreender", `kit presente ${topic}`),
+            make("🥤", `Copo ou Caneca Térmica`, "Mantém a bebida na temperatura ideal", `copo termico ${topic}`),
+            make("🥂", `Taça ou Caneca Especial ${withPrep}`, "Elegante e temático", `taca caneca ${topic}`),
+            make("🍫", `Cesta / Caixa Gourmet ${withPrep}`, "Presente delicioso e certeiro", `cesta presente ${topic}`),
+            make("🧰", `Acessório Criativo ${withPrep}`, "Utensílio diferenciado na faixa de R$ 50+", `acessorio presente ${topic}`),
+            make("✨", `Edição Especial ${withPrep}`, "Opções premium para Amigo Secreto", `${topic} gourmet presente`)
+          ]
+        };
+      }
+
+      // 5. Academia / Fitness / Esporte geral
+      const fitRx = /(academia|treino|fitness|musculacao|corrida|crossfit|suplemento|whey|esporte|pilates|yoga|bike|bicicleta)/;
+      if (fitRx.test(norm)) {
+        return {
+          topic,
+          category: "Fitness & Treino",
+          ideas: [
+            make("🥤", `Garrafa Térmica / Coqueteleira`, "Essencial para levar nos treinos", `garrafa termica academia ${topic}`),
+            make("👕", `Camiseta Dry-Fit`, "Leve, confortável e muito útil", `camiseta dry fit treino`),
+            make("🎒", `Bolsa ou Mochila de Treino`, "Espaçosa e prática para o dia a dia", `bolsa academia treino`),
+            make("🎧", `Fone Bluetooth Esportivo`, "Perfeito para treinar ouvindo música", `fone bluetooth esportivo`),
+            make("🧦", `Kit Meias / Acessório ${topic}`, "Item prático na faixa de R$ 50+", `kit acessorios ${topic}`),
+            make("💪", `Kit Presente ${topic}`, "Seleção de itens para quem treina", `presente ${topic}`)
+          ]
+        };
+      }
+
+      // 6. Música / Bandas / Artistas
+      const musicRx = /(musica|rock|pop|sertanejo|pagode|taylor swift|bts|kpop|vinil|violao|guitarra|banda|show|cantor|rap|trap|funk)/;
+      if (musicRx.test(norm)) {
+        return {
+          topic,
+          category: "Música",
+          ideas: [
+            make("👕", `Camiseta ${withPrep}`, "Estampa estilosa do tema", `camiseta ${topic}`),
+            make("☕", `Caneca Personalizada ${withPrep}`, "Para o café ouvindo música", `caneca ${topic}`),
+            make("🖼️", `Quadro / Pôster ${withPrep}`, "Decoração linda de parede", `quadro poster ${topic}`),
+            make("👜", `Ecobag ou Boné ${withPrep}`, "Acessório estiloso para o dia a dia", `ecobag ${topic}`),
+            make("💡", `Luminária Decorativa ${withPrep}`, "Presente criativo e diferente", `luminaria ${topic}`),
+            make("🎁", `Kit Fã ${withPrep}`, "Mimos variados do tema", `kit presente ${topic}`)
+          ]
+        };
+      }
+
+      // 7. Pets / Animais
+      const petRx = /(gato|gatinho|cachorro|dog|pet|capivara|pato|ursinho|panda|borboleta|coelho)/;
+      if (petRx.test(norm)) {
+        return {
+          topic,
+          category: "Fofuras & Animais",
+          ideas: [
+            make("☕", `Caneca Fofa ${withPrep}`, "Sucesso garantido para quem ama o tema", `caneca ${topic}`),
+            make("🧸", `Pelúcia ou Almofada ${withPrep}`, "Super fofo e aconchegante", `pelucia almofada ${topic}`),
+            make("💡", `Luminária Fofa ${withPrep}`, "Decoração criativa de mesa", `luminaria ${topic}`),
+            make("👕", `Camiseta ou Pijama ${withPrep}`, "Confortável e divertido", `camiseta ${topic}`),
+            make("🥤", `Copo Térmico / Garrafa ${withPrep}`, "Útil e cheio de personalidade", `garrafa copo ${topic}`),
+            make("👝", `Necessaire ou Kit Papelaria ${withPrep}`, "Prático e encantador", `necessaire ${topic}`)
+          ]
+        };
+      }
+
+      // 8. Livros / Leitura / Papelaria
+      const bookRx = /(livro|leitura|kindle|papelaria|caneta|caderno|desenho|arte|leitor|manga|hq)/;
+      if (bookRx.test(norm)) {
+        return {
+          topic,
+          category: "Livros & Papelaria",
+          ideas: [
+            make("📚", `Livro / Box Especial (${topic})`, "Ótima escolha na faixa de R$ 50+", `livro ${topic}`),
+            make("💡", `Luminária de Leitura + Marcador`, "Perfeito para quem ama ler à noite", `luminaria leitura livro`),
+            make("📓", `Caderno / Planner Criativo`, "Papelaria linda para o dia a dia", `caderno planner ${topic}`),
+            make("👜", `Ecobag / Capa para Livro`, "Protege os livros com estilo", `capa livro ecobag literaria`),
+            make("☕", `Caneca Temática ${withPrep}`, "Companhia perfeita de leitura", `caneca ${topic}`),
+            make("🖊️", `Kit Papelaria ${topic}`, "Canetas, marca-textos e acessórios", `kit papelaria ${topic}`)
+          ]
+        };
+      }
+
+      // 9. Moda / Roupas / Acessórios
+      const fashionRx = /(roupa|regata|camiseta|camisa|moletom|tenis|bolsa|carteira|relogio|joia|colar|brinco|pulseira|oculos|bone|chinelo|meia|vestido|calca|jaqueta)/;
+      if (fashionRx.test(norm)) {
+        return {
+          topic,
+          category: "Moda & Acessórios",
+          ideas: [
+            make("🛍️", `${topic} — Opções clássicas`, "Fácil de acertar no estilo", `${topic}`),
+            make("✨", `Kit ${topic}`, "Conjunto ótimo para presente de R$ 50+", `kit ${topic}`),
+            make("🎁", `${topic} para presente`, "Modelos bem avaliados", `${topic} presente`),
+            make("👜", `Acessório combinando`, "Complemento estiloso para o look", `acessorio ${topic}`),
+            make("👕", `${topic} Casual / Básico`, "Coringa que todo mundo usa", `${topic} basico`),
+            make("🌟", `${topic} Estilizado / Tendência`, "Opções modernas e diferentes", `${topic} moderno`)
+          ]
+        };
+      }
+
+      // 10. Tema livre (funciona para absolutamente qualquer assunto!)
+      return {
+        topic,
+        category: "Ideias Criativas",
+        ideas: [
+          make("🎁", `Kit Presente ${withPrep}`, "Opções prontas na faixa de R$ 50+", `kit presente ${topic}`),
+          make("☕", `Caneca Personalizada ${withPrep}`, "Clássico bonito e super útil", `caneca ${topic}`),
+          make("👕", `Camiseta ${withPrep}`, "Estilosa e fácil de agradar", `camiseta ${topic}`),
+          make("🥤", `Copo Térmico / Garrafa ${withPrep}`, "Prático para o dia a dia", `copo termico ${topic}`),
+          make("🛋️", `Almofada ou Decoração ${withPrep}`, "Deixa o ambiente com a cara do tema", `decoracao almofada ${topic}`),
+          make("👜", `Necessaire, Boné ou Ecobag ${withPrep}`, "Acessório versátil e criativo", `necessaire ecobag ${topic}`)
+        ]
+      };
     }
 
     /* ============================================================
@@ -1866,6 +2291,9 @@ Amigo Secreto! Clique aqui no link para saber qual amigo você tirou (guarda seg
 
     let selectedSuggestionGuest = "Gabriel";
     let suggestionsDirty = false;
+    let currentSearchResults = [];
+    let currentSearchTopic = "";
+    let currentSearchCategory = "";
 
     function getDefaultBaseUrl() {
       return window.location.href.split("?")[0].split("#")[0];
@@ -1983,6 +2411,12 @@ Amigo Secreto! Clique aqui no link para saber qual amigo você tirou (guarda seg
         quoteInput.value = entry.quote || "";
       }
 
+      // Mostra atalho "Pesquisar pela frase acima" quando o amigo já tem frase preenchida
+      const fromQuoteBtn = document.getElementById("btn-search-from-quote");
+      if (fromQuoteBtn) {
+        fromQuoteBtn.classList.toggle("hidden", !String(entry.quote || "").trim());
+      }
+
       // 3. Lista de itens de presente
       const itemsEl = document.getElementById("suggestion-items-list");
       const items = Array.isArray(entry.items) ? entry.items : [];
@@ -1990,7 +2424,7 @@ Amigo Secreto! Clique aqui no link para saber qual amigo você tirou (guarda seg
       if (items.length === 0) {
         itemsEl.innerHTML = `
           <div style="padding:1rem; border-radius:12px; border:1px dashed rgba(255,255,255,0.14); text-align:center; font-size:0.84rem; color:rgba(255,255,255,0.58);">
-            ${escapeHtml(selectedSuggestionGuest)} ainda não tem nenhum presente cadastrado. Clique em <strong>➕ Adicionar presente</strong> acima para incluir!
+            ${escapeHtml(selectedSuggestionGuest)} ainda não tem nenhum presente cadastrado. Use o <strong>🔍 Pesquisador</strong> acima ou clique em <strong>➕ Adicionar presente manual</strong>!
           </div>
         `;
       } else {
@@ -2040,6 +2474,84 @@ Amigo Secreto! Clique aqui no link para saber qual amigo você tirou (guarda seg
           </div>
         `).join("");
       }
+
+      if (currentSearchResults.length > 0) {
+        renderIdeaSearchResults();
+      }
+    }
+
+    function renderIdeaSearchResults() {
+      const wrap = document.getElementById("idea-search-results-wrap");
+      const list = document.getElementById("idea-search-results");
+      const summary = document.getElementById("idea-search-summary");
+
+      if (!currentSearchResults.length) {
+        wrap.classList.add("hidden");
+        list.innerHTML = "";
+        return;
+      }
+
+      wrap.classList.remove("hidden");
+      summary.innerHTML = `Sugestões encontradas para <strong>${escapeHtml(currentSearchTopic)}</strong> (${escapeHtml(currentSearchCategory)}) — clique para adicionar a <strong>${escapeHtml(selectedSuggestionGuest)}</strong>:`;
+
+      const existing = (giftSuggestions[selectedSuggestionGuest]?.items || []).map((it) =>
+        normalizeText(it.title)
+      );
+
+      list.innerHTML = currentSearchResults.map((idea, idx) => {
+        const alreadyAdded = existing.includes(normalizeText(idea.title));
+        return `
+          <div class="search-result-card">
+            <div class="search-result-top">
+              <div class="search-result-emoji" aria-hidden="true">${escapeHtml(idea.emoji)}</div>
+              <div>
+                <div class="search-result-name">${escapeHtml(idea.title)}</div>
+                <div class="search-result-sub">${escapeHtml(idea.desc)}</div>
+              </div>
+            </div>
+            <div class="search-result-actions">
+              <a class="btn btn-sm" href="${escapeHtml(idea.url)}" target="_blank" rel="noopener noreferrer">
+                👀 Ver loja ↗
+              </a>
+              <button
+                class="btn btn-sm ${alreadyAdded ? "btn-added" : "btn-primary"}"
+                type="button"
+                data-search-add="${idx}"
+              >
+                ${alreadyAdded ? "✓ Adicionado" : "➕ Adicionar"}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function runIdeaSearch(forcedQuery) {
+      const input = document.getElementById("idea-search-input");
+      const store = document.getElementById("idea-search-store").value;
+      const quoteFallback = (giftSuggestions[selectedSuggestionGuest]?.quote || "").trim();
+      const raw = typeof forcedQuery === "string" ? forcedQuery : (input.value.trim() || quoteFallback);
+
+      if (!raw) {
+        showToast("Digite um tema ou pedido para pesquisar (ex.: Palmeiras, café, skincare)!");
+        input.focus();
+        return;
+      }
+
+      if (input.value.trim() !== raw) {
+        input.value = raw;
+      }
+
+      const result = generateGiftIdeas(raw, store);
+      if (!result.ideas.length) {
+        showToast("Não consegui identificar o tema. Tente palavras mais simples!");
+        return;
+      }
+
+      currentSearchTopic = result.topic;
+      currentSearchCategory = result.category;
+      currentSearchResults = result.ideas;
+      renderIdeaSearchResults();
     }
 
     async function publishSuggestionsToGitHub(token) {
@@ -2317,6 +2829,10 @@ Amigo Secreto! Clique aqui no link para saber qual amigo você tirou (guarda seg
         const btn = e.target.closest("[data-select-guest]");
         if (!btn) return;
         selectedSuggestionGuest = btn.dataset.selectGuest;
+        currentSearchResults = [];
+        currentSearchTopic = "";
+        document.getElementById("idea-search-input").value = "";
+        renderIdeaSearchResults();
         renderSuggestionEditor();
       });
 
@@ -2325,6 +2841,10 @@ Amigo Secreto! Clique aqui no link para saber qual amigo você tirou (guarda seg
         entry.quote = e.target.value;
         markSuggestionsDirty(true);
         renderAdminFriends();
+        const fromQuoteBtn = document.getElementById("btn-search-from-quote");
+        if (fromQuoteBtn) {
+          fromQuoteBtn.classList.toggle("hidden", !e.target.value.trim());
+        }
         // Atualiza bolinha verde na barra de pills sem perder o foco do textarea
         const activeBtn = document.querySelector(`[data-select-guest="${selectedSuggestionGuest}"]`);
         if (activeBtn) {
@@ -2336,6 +2856,77 @@ Amigo Secreto! Clique aqui no link para saber qual amigo você tirou (guarda seg
             activeBtn.querySelector(".guest-pill-dot").remove();
           }
         }
+      });
+
+      /* ---- Eventos do Pesquisador de Sugestões ---- */
+      document.getElementById("btn-run-idea-search").addEventListener("click", () => {
+        runIdeaSearch();
+      });
+
+      document.getElementById("btn-search-from-quote").addEventListener("click", () => {
+        const q = (giftSuggestions[selectedSuggestionGuest]?.quote || "").trim();
+        runIdeaSearch(q);
+      });
+
+      document.getElementById("idea-search-input").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          runIdeaSearch();
+        }
+      });
+
+      document.getElementById("idea-search-store").addEventListener("change", () => {
+        if (currentSearchResults.length > 0) {
+          runIdeaSearch(document.getElementById("idea-search-input").value.trim() || currentSearchTopic);
+        }
+      });
+
+      document.getElementById("btn-clear-search-results").addEventListener("click", () => {
+        currentSearchResults = [];
+        currentSearchTopic = "";
+        renderIdeaSearchResults();
+      });
+
+      document.getElementById("btn-add-all-searched").addEventListener("click", () => {
+        if (!currentSearchResults.length) return;
+        const entry = ensureGuestSuggestionEntry(selectedSuggestionGuest);
+        const existing = new Set(entry.items.map((it) => normalizeText(it.title)));
+        let added = 0;
+        for (const idea of currentSearchResults) {
+          if (!existing.has(normalizeText(idea.title))) {
+            entry.items.push({ ...idea });
+            existing.add(normalizeText(idea.title));
+            added++;
+          }
+        }
+        if (added > 0) {
+          markSuggestionsDirty(true);
+          renderSuggestionEditor();
+          renderAdminFriends();
+          showToast(`${added} sugestões adicionadas para ${selectedSuggestionGuest}!`);
+        } else {
+          showToast("Todas essas sugestões já foram adicionadas!");
+        }
+      });
+
+      document.getElementById("idea-search-results").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-search-add]");
+        if (!btn) return;
+        const idx = Number(btn.dataset.searchAdd);
+        const idea = currentSearchResults[idx];
+        if (!idea) return;
+
+        const entry = ensureGuestSuggestionEntry(selectedSuggestionGuest);
+        const already = entry.items.some((it) => normalizeText(it.title) === normalizeText(idea.title));
+        if (already) {
+          showToast("Essa sugestão já está na lista!");
+          return;
+        }
+        entry.items.push({ ...idea });
+        markSuggestionsDirty(true);
+        renderSuggestionEditor();
+        renderAdminFriends();
+        showToast(`“${idea.title}” adicionado para ${selectedSuggestionGuest}!`);
       });
 
       document.getElementById("btn-add-suggestion-item").addEventListener("click", () => {
