@@ -940,18 +940,25 @@
     }
 
     .suggestion-row-bottom {
-      display: grid;
-      grid-template-columns: 1fr auto auto;
-      gap: 0.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
       align-items: center;
+    }
+
+    .suggestion-row-bottom .input {
+      flex: 1 1 260px;
+    }
+
+    .store-quick-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
     }
 
     @media (max-width: 720px) {
       .suggestion-row-top {
         grid-template-columns: 64px 1fr;
-      }
-      .suggestion-row-bottom {
-        grid-template-columns: 1fr;
       }
     }
 
@@ -1408,8 +1415,9 @@
             />
             <select id="idea-search-store" class="select" title="Loja para os links gerados">
               <option value="ml">🛒 Mercado Livre</option>
-              <option value="amazon">📦 Amazon</option>
               <option value="shopee">🛍️ Shopee</option>
+              <option value="tiktok">🎵 TikTok Shop</option>
+              <option value="amazon">📦 Amazon</option>
             </select>
             <button id="btn-run-idea-search" class="btn btn-primary btn-sm" type="button">
               🔍 Pesquisar ideias
@@ -1655,15 +1663,22 @@ Amigo Secreto! Clique aqui no link para saber qual amigo você tirou (guarda seg
       return q ? `https://shopee.com.br/search?keyword=${q}` : "https://shopee.com.br/";
     }
 
+    function buildTikTokShopUrl(term) {
+      const q = encodeURIComponent(String(term || "").trim());
+      return q ? `https://www.tiktok.com/shop/search?q=${q}&region=BR` : "https://www.tiktok.com/shop";
+    }
+
     function buildStoreUrl(store, term) {
       if (store === "amazon") return buildAmazonUrl(term);
       if (store === "shopee") return buildShopeeUrl(term);
+      if (store === "tiktok") return buildTikTokShopUrl(term);
       return buildMercadoLivreUrl(term);
     }
 
     function getStoreLabel(store) {
       if (store === "amazon") return "Amazon";
       if (store === "shopee") return "Shopee";
+      if (store === "tiktok") return "TikTok Shop";
       return "Mercado Livre";
     }
 
@@ -2468,8 +2483,12 @@ Amigo Secreto! Clique aqui no link para saber qual amigo você tirou (guarda seg
                 value="${escapeHtml(it.url || "")}"
                 placeholder="Link do presente (ou clique nos botões ao lado para gerar automaticamente)"
               />
-              <button class="btn btn-sm" type="button" data-item-action="gen-ml" data-item-idx="${idx}" title="Gerar link de busca no Mercado Livre">🛒 Link ML</button>
-              <button class="btn btn-sm" type="button" data-item-action="gen-amz" data-item-idx="${idx}" title="Gerar link de busca na Amazon">📦 Link Amazon</button>
+              <div class="store-quick-btns">
+                <button class="btn btn-sm" type="button" data-item-action="gen-ml" data-item-idx="${idx}" title="Gerar link de busca no Mercado Livre">🛒 ML</button>
+                <button class="btn btn-sm" type="button" data-item-action="gen-shopee" data-item-idx="${idx}" title="Gerar link de busca na Shopee">🛍️ Shopee</button>
+                <button class="btn btn-sm" type="button" data-item-action="gen-tiktok" data-item-idx="${idx}" title="Gerar link de busca no TikTok Shop">🎵 TikTok Shop</button>
+                <button class="btn btn-sm" type="button" data-item-action="gen-amz" data-item-idx="${idx}" title="Gerar link de busca na Amazon">📦 Amazon</button>
+              </div>
             </div>
           </div>
         `).join("");
@@ -2989,6 +3008,24 @@ Amigo Secreto! Clique aqui no link para saber qual amigo você tirou (guarda seg
           markSuggestionsDirty(true);
           renderSuggestionEditor();
           showToast("Link do Mercado Livre gerado!");
+        } else if (action === "gen-shopee") {
+          if (!item.title.trim()) {
+            showToast("Digite o nome do presente primeiro!");
+            return;
+          }
+          item.url = buildShopeeUrl(item.title);
+          markSuggestionsDirty(true);
+          renderSuggestionEditor();
+          showToast("Link da Shopee gerado!");
+        } else if (action === "gen-tiktok") {
+          if (!item.title.trim()) {
+            showToast("Digite o nome do presente primeiro!");
+            return;
+          }
+          item.url = buildTikTokShopUrl(item.title);
+          markSuggestionsDirty(true);
+          renderSuggestionEditor();
+          showToast("Link do TikTok Shop gerado!");
         } else if (action === "gen-amz") {
           if (!item.title.trim()) {
             showToast("Digite o nome do presente primeiro!");
