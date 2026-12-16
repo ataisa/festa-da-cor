@@ -1,0 +1,25 @@
+{
+  "Gabriel": {
+    "quote": "Eu tava querendo um protetor solar de rosto, uma máscara de cabelo Reset da Eudora, regatas caneladas…",
+    "items": [
+      {
+        "emoji": "🧴",
+        "title": "Protetor Solar de Rosto",
+        "desc": "Protetor solar facial • Ver opções em nova aba",
+        "url": "https://www.amazon.com.br/s?k=protetor+solar+facial"
+      },
+      {
+        "emoji": "💆",
+        "title": "Máscara de Cabelo Reset — Eudora",
+        "desc": "Eudora Siàge / Reset • Ver opções em nova aba",
+        "url": "https://lista.mercadolivre.com.br/mascara-cabelo-reset-eudora"
+      },
+      {
+        "emoji": "👕",
+        "title": "Regatas Caneladas",
+        "desc": "Regata canelada • Ver opções em nova aba",
+        "url": "https://lista.mercadolivre.com.br/regata-canelada-masculina"
+      }
+    ]
+  }
+}

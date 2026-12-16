@@ -846,6 +846,180 @@
       flex: 1 1 calc(50% - 0.3rem);
     }
 
+    /* ========================
+       EDITOR DE SUGESTÕES NO ADMIN
+       ======================== */
+    .guest-pills-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .guest-pill-btn {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.05);
+      color: rgba(255, 255, 255, 0.8);
+      padding: 0.48rem 0.85rem;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+      transition: all 0.16s ease;
+    }
+
+    .guest-pill-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+    }
+
+    .guest-pill-btn.is-active {
+      background: linear-gradient(135deg, #8b5cf6, #ec4899);
+      border-color: transparent;
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(139, 92, 246, 0.32);
+    }
+
+    .guest-pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #4ade80;
+      display: inline-block;
+    }
+
+    .suggestion-editor-box {
+      background: rgba(0, 0, 0, 0.24);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 1.15rem;
+      margin-bottom: 1rem;
+    }
+
+    .suggestion-editor-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .suggestion-editor-head h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .suggestion-items-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin: 0.95rem 0;
+    }
+
+    .suggestion-item-row {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      padding: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .suggestion-row-top {
+      display: grid;
+      grid-template-columns: 70px 1fr 1fr auto;
+      gap: 0.55rem;
+      align-items: center;
+    }
+
+    .suggestion-row-bottom {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    @media (max-width: 720px) {
+      .suggestion-row-top {
+        grid-template-columns: 64px 1fr;
+      }
+      .suggestion-row-bottom {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .btn-danger {
+      background: rgba(244, 63, 94, 0.15);
+      border-color: rgba(244, 63, 94, 0.35);
+      color: #fda4af;
+    }
+
+    .btn-danger:hover {
+      background: rgba(244, 63, 94, 0.28);
+      color: #ffffff;
+    }
+
+    .publish-bar {
+      background: rgba(168, 85, 247, 0.09);
+      border: 1px solid rgba(168, 85, 247, 0.28);
+      border-radius: 14px;
+      padding: 1rem 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .publish-bar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      align-items: center;
+    }
+
+    .publish-details {
+      margin-top: 0.25rem;
+      font-size: 0.83rem;
+      color: var(--text-muted);
+    }
+
+    .publish-details summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: #e9d5ff;
+      user-select: none;
+    }
+
+    .publish-token-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-top: 0.65rem;
+    }
+
+    .publish-token-row .input {
+      flex: 1 1 240px;
+    }
+
+    .unsaved-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: #fde68a;
+    }
+
     .toast {
       position: fixed;
       bottom: 1.5rem;
@@ -1060,6 +1234,84 @@
       </section>
     </div>
 
+    <!-- Editor manual de sugestões de presentes (sem alterar sorteio nem links!) -->
+    <section class="panel-card" id="suggestions-admin-section">
+      <div class="progress-bar-header">
+        <div>
+          <h2 style="margin-bottom:0.2rem;">🎁 Sugestões de presentes dos amigos</h2>
+          <p class="panel-desc" style="margin-bottom:0;">
+            Adicione ou edite os pedidos de cada amigo manualmente. <strong>Isso não muda o sorteio nem os links já enviados!</strong>
+          </p>
+        </div>
+        <span id="suggestions-unsaved-badge" class="unsaved-badge hidden">⚠️ Alterações locais (clique para publicar)</span>
+      </div>
+
+      <div id="suggestion-guest-pills" class="guest-pills-bar"></div>
+
+      <div class="suggestion-editor-box">
+        <div class="suggestion-editor-head">
+          <h3>Editando: <span id="suggestion-selected-name" class="rainbow-text">Gabriel</span></h3>
+          <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+            <button id="btn-add-suggestion-item" class="btn btn-sm" type="button">➕ Adicionar presente</button>
+            <button id="btn-clear-guest-suggestions" class="btn btn-danger btn-sm" type="button">Limpar sugestões deste amigo</button>
+          </div>
+        </div>
+
+        <label class="field-label" for="suggestion-quote-input">Frase / pedido do amigo (opcional)</label>
+        <textarea
+          id="suggestion-quote-input"
+          class="textarea"
+          style="min-height:74px;"
+          placeholder="Ex.: Eu tava querendo um protetor solar de rosto, uma máscara de cabelo..."
+        ></textarea>
+
+        <div id="suggestion-items-list" class="suggestion-items-list"></div>
+      </div>
+
+      <div class="publish-bar">
+        <div style="font-size:0.84rem; color:rgba(255,255,255,0.85); line-height:1.5;">
+          <strong>🌍 Para seus amigos verem as novas sugestões nos links já enviados:</strong>
+          salve as mudanças no arquivo <code>sugestoes.json</code> do GitHub (os sorteados e os links continuam exatamente os mesmos!).
+        </div>
+        <div class="publish-bar-actions">
+          <button id="btn-copy-suggestions-json" class="btn btn-primary btn-sm" type="button">
+            📋 1. Copiar sugestões (JSON)
+          </button>
+          <a
+            id="btn-open-github-suggestions"
+            class="btn btn-sm"
+            href="https://github.com/ataisa/festa-da-cor/edit/main/sugestoes.json"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            ✏️ 2. Colar no GitHub (sugestoes.json) ↗
+          </a>
+          <button id="btn-reload-suggestions-remote" class="btn btn-sm" type="button" title="Descarta alterações locais e recarrega do site publicado">
+            ↺ Recarregar do site
+          </button>
+        </div>
+
+        <details class="publish-details">
+          <summary>⚡ Opcional: Publicar direto em 1 clique (usando um Token do GitHub)</summary>
+          <p style="margin-top:0.5rem; line-height:1.5;">
+            Se quiser atualizar o site em 1 clique sem abrir o GitHub, cole abaixo um Personal Access Token do GitHub (com permissão de <em>Contents: Read &amp; Write</em> neste repositório). Ele fica salvo apenas no seu navegador.
+          </p>
+          <div class="publish-token-row">
+            <input
+              id="github-token-input"
+              class="input"
+              type="password"
+              placeholder="Cole seu GitHub Token (ghp_... ou github_pat_...)"
+              autocomplete="off"
+            />
+            <button id="btn-publish-github-api" class="btn btn-primary btn-sm" type="button">
+              🚀 Publicar direto no site
+            </button>
+          </div>
+        </details>
+      </div>
+    </section>
+
     <!-- Lista de participantes e links -->
     <section class="panel-card">
       <div class="progress-bar-header">
@@ -1116,11 +1368,16 @@ Amigo Secreto! Clique aqui no link para saber qual amigo você tirou (guarda seg
 👉 {link}`;
 
     /* ============================================================
-       SUGESTÕES DE PRESENTES POR AMIGO
-       - Só aparece para quem já deu sugestões!
-       - Quando outro amigo mandar sugestões, basta adicionar aqui.
+       SUGESTÕES DE PRESENTES (CARREGADAS DE sugestoes.json)
+       - Fallback padrão (caso abra via file:// sem servidor)
        ============================================================ */
-    const GIFT_SUGGESTIONS = {
+    const GITHUB_REPO = "ataisa/festa-da-cor";
+    const SUGGESTIONS_FILE_PATH = "sugestoes.json";
+    const SUGGESTIONS_STORAGE_KEY = "amigo_secreto_suggestions_draft_v1";
+    const SUGGESTIONS_DIRTY_KEY = "amigo_secreto_suggestions_dirty_v1";
+    const GITHUB_TOKEN_KEY = "amigo_secreto_gh_token";
+
+    const DEFAULT_GIFT_SUGGESTIONS = {
       "Gabriel": {
         quote: "Eu tava querendo um protetor solar de rosto, uma máscara de cabelo Reset da Eudora, regatas caneladas…",
         items: [
@@ -1145,6 +1402,91 @@ Amigo Secreto! Clique aqui no link para saber qual amigo você tirou (guarda seg
         ]
       }
     };
+
+    let giftSuggestions = JSON.parse(JSON.stringify(DEFAULT_GIFT_SUGGESTIONS));
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function safeUrl(url) {
+      const trimmed = String(url || "").trim();
+      if (/^https?:\/\//i.test(trimmed)) return trimmed;
+      if (trimmed) return "https://" + trimmed;
+      return "#";
+    }
+
+    function cleanSuggestionsObject(obj) {
+      const cleaned = {};
+      if (!obj || typeof obj !== "object") return cleaned;
+      for (const name of GUESTS) {
+        const entry = obj[name];
+        if (!entry || typeof entry !== "object") continue;
+        const quote = String(entry.quote || "").trim();
+        const items = Array.isArray(entry.items)
+          ? entry.items
+              .map((it) => ({
+                emoji: String(it.emoji || "🎁").trim() || "🎁",
+                title: String(it.title || "").trim(),
+                desc: String(it.desc || "").trim() || "Ver opções em nova aba",
+                url: String(it.url || "").trim()
+              }))
+              .filter((it) => it.title.length > 0)
+          : [];
+        if (quote || items.length > 0) {
+          cleaned[name] = { quote, items };
+        }
+      }
+      return cleaned;
+    }
+
+    async function fetchPublishedSuggestions() {
+      try {
+        const res = await fetch(`./${SUGGESTIONS_FILE_PATH}?v=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        return cleanSuggestionsObject(data);
+      } catch {
+        return JSON.parse(JSON.stringify(DEFAULT_GIFT_SUGGESTIONS));
+      }
+    }
+
+    function loadLocalSuggestionsDraft() {
+      try {
+        const raw = localStorage.getItem(SUGGESTIONS_STORAGE_KEY);
+        if (!raw) return null;
+        return JSON.parse(raw);
+      } catch {
+        return null;
+      }
+    }
+
+    function saveLocalSuggestionsDraft(data, isDirty) {
+      try {
+        localStorage.setItem(SUGGESTIONS_STORAGE_KEY, JSON.stringify(data));
+        localStorage.setItem(SUGGESTIONS_DIRTY_KEY, isDirty ? "1" : "0");
+      } catch {}
+    }
+
+    function buildMercadoLivreUrl(term) {
+      const slug = String(term || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "");
+      return slug ? `https://lista.mercadolivre.com.br/${slug}` : "https://www.mercadolivre.com.br/";
+    }
+
+    function buildAmazonUrl(term) {
+      const q = encodeURIComponent(String(term || "").trim());
+      return q ? `https://www.amazon.com.br/s?k=${q}` : "https://www.amazon.com.br/";
+    }
 
     /* ============================================================
        CODIFICAÇÃO OPACA DO LINK (SEM NOMES NA URL!)
@@ -1425,7 +1767,59 @@ Amigo Secreto! Clique aqui no link para saber qual amigo você tirou (guarda seg
     /* ============================================================
        TELA DE REVELAÇÃO DO AMIGO SECRETO
        ============================================================ */
-    function initRevealView(invite) {
+    function renderRevealSuggestions(receiverName, suggestionsMap) {
+      const suggestionsContainer = document.getElementById("suggestions-content");
+      const friendSuggestions = suggestionsMap[receiverName];
+      const hasItems = friendSuggestions && Array.isArray(friendSuggestions.items) && friendSuggestions.items.length > 0;
+      const hasQuote = friendSuggestions && String(friendSuggestions.quote || "").trim().length > 0;
+
+      if (hasItems || hasQuote) {
+        const quoteHtml = hasQuote
+          ? `<div class="friend-quote-box">“${escapeHtml(friendSuggestions.quote)}”</div>`
+          : "";
+
+        const cardsHtml = hasItems
+          ? `<div class="suggestions-grid">${friendSuggestions.items.map((item) => {
+              const href = safeUrl(item.url || buildAmazonUrl(item.title));
+              return `
+                <a class="idea-card" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">
+                  <div class="idea-emoji" aria-hidden="true">${escapeHtml(item.emoji || "🎁")}</div>
+                  <div class="idea-body">
+                    <div class="idea-title">${escapeHtml(item.title)}</div>
+                    <div class="idea-sub">${escapeHtml(item.desc || "Ver opções em nova aba")}</div>
+                  </div>
+                  <span class="idea-arrow" aria-hidden="true">↗</span>
+                </a>
+              `;
+            }).join("")}</div>`
+          : "";
+
+        suggestionsContainer.innerHTML = `
+          <div class="suggestions-header">
+            <h2>Sugestões de presente de ${escapeHtml(receiverName)} 💡</h2>
+            <p>Clique em qualquer item abaixo para ver opções em uma nova aba (lembrando: valor mínimo de R$ 50,00).</p>
+          </div>
+          ${quoteHtml}
+          ${cardsHtml}
+        `;
+      } else {
+        suggestionsContainer.innerHTML = `
+          <div class="suggestions-header">
+            <h2>Sugestões de presente 🎁</h2>
+          </div>
+          <div class="no-suggestions-card">
+            <div class="empty-icon" aria-hidden="true">💭</div>
+            <h3>${escapeHtml(receiverName)} não tem nenhuma sugestão de presente</h3>
+            <p>
+              Esse amigo ainda não deixou nenhuma dica do que quer ganhar.
+              Use a criatividade para surpreender — lembrando que o valor mínimo do presente é de <strong>R$ 50,00</strong>!
+            </p>
+          </div>
+        `;
+      }
+    }
+
+    async function initRevealView(invite, isPreviewMode) {
       const { giverName, receiverName } = invite;
       document.title = "Amigo Secreto 🎁";
 
@@ -1435,49 +1829,15 @@ Amigo Secreto! Clique aqui no link para saber qual amigo você tirou (guarda seg
       document.getElementById("revealed-friend-name").textContent = receiverName;
       document.getElementById("rule-friend-name").textContent = receiverName;
 
-      // Renderiza sugestões apenas se o amigo sorteado já deu sugestões
-      const suggestionsContainer = document.getElementById("suggestions-content");
-      const friendSuggestions = GIFT_SUGGESTIONS[receiverName];
-
-      if (friendSuggestions && Array.isArray(friendSuggestions.items) && friendSuggestions.items.length > 0) {
-        const quoteHtml = friendSuggestions.quote
-          ? `<div class="friend-quote-box">“${friendSuggestions.quote}”</div>`
-          : "";
-
-        const cardsHtml = friendSuggestions.items.map((item) => `
-          <a class="idea-card" href="${item.url}" target="_blank" rel="noopener noreferrer">
-            <div class="idea-emoji" aria-hidden="true">${item.emoji}</div>
-            <div class="idea-body">
-              <div class="idea-title">${item.title}</div>
-              <div class="idea-sub">${item.desc}</div>
-            </div>
-            <span class="idea-arrow" aria-hidden="true">↗</span>
-          </a>
-        `).join("");
-
-        suggestionsContainer.innerHTML = `
-          <div class="suggestions-header">
-            <h2>Sugestões de presente de ${receiverName} 💡</h2>
-            <p>Clique em qualquer item abaixo para ver opções em uma nova aba (lembrando: valor mínimo de R$ 50,00).</p>
-          </div>
-          ${quoteHtml}
-          <div class="suggestions-grid">${cardsHtml}</div>
-        `;
+      // Carrega sugestões publicadas em sugestoes.json (ou rascunho local no modo preview do Admin)
+      if (isPreviewMode) {
+        const draft = loadLocalSuggestionsDraft();
+        giftSuggestions = draft ? cleanSuggestionsObject(draft) : await fetchPublishedSuggestions();
       } else {
-        suggestionsContainer.innerHTML = `
-          <div class="suggestions-header">
-            <h2>Sugestões de presente 🎁</h2>
-          </div>
-          <div class="no-suggestions-card">
-            <div class="empty-icon" aria-hidden="true">💭</div>
-            <h3>${receiverName} não tem nenhuma sugestão de presente</h3>
-            <p>
-              Esse amigo ainda não deixou nenhuma dica do que quer ganhar.
-              Use a criatividade para surpreender — lembrando que o valor mínimo do presente é de <strong>R$ 50,00</strong>!
-            </p>
-          </div>
-        `;
+        giftSuggestions = await fetchPublishedSuggestions();
       }
+
+      renderRevealSuggestions(receiverName, giftSuggestions);
 
       document.getElementById("btn-reveal").addEventListener("click", () => {
         document.getElementById("pre-reveal-stage").classList.add("hidden");
@@ -1503,6 +1863,9 @@ Amigo Secreto! Clique aqui no link para saber qual amigo você tirou (guarda seg
       baseUrl: "",
       hideSpoilers: false
     };
+
+    let selectedSuggestionGuest = "Gabriel";
+    let suggestionsDirty = false;
 
     function getDefaultBaseUrl() {
       return window.location.href.split("?")[0].split("#")[0];
@@ -1574,6 +1937,168 @@ Amigo Secreto! Clique aqui no link para saber qual amigo você tirou (guarda seg
         .replace(/\{link\}/gi, url);
     }
 
+    function guestHasSuggestions(name) {
+      const entry = giftSuggestions[name];
+      if (!entry) return false;
+      const hasQuote = String(entry.quote || "").trim().length > 0;
+      const hasItems = Array.isArray(entry.items) && entry.items.some((it) => String(it.title || "").trim().length > 0);
+      return hasQuote || hasItems;
+    }
+
+    function ensureGuestSuggestionEntry(name) {
+      if (!giftSuggestions[name]) {
+        giftSuggestions[name] = { quote: "", items: [] };
+      }
+      if (!Array.isArray(giftSuggestions[name].items)) {
+        giftSuggestions[name].items = [];
+      }
+      return giftSuggestions[name];
+    }
+
+    function markSuggestionsDirty(dirty) {
+      suggestionsDirty = dirty;
+      saveLocalSuggestionsDraft(giftSuggestions, dirty);
+      const badge = document.getElementById("suggestions-unsaved-badge");
+      if (badge) {
+        badge.classList.toggle("hidden", !dirty);
+      }
+    }
+
+    function renderSuggestionEditor() {
+      // 1. Pills dos 9 amigos
+      const pillsEl = document.getElementById("suggestion-guest-pills");
+      pillsEl.innerHTML = GUESTS.map((name) => {
+        const active = name === selectedSuggestionGuest ? " is-active" : "";
+        const hasSug = guestHasSuggestions(name);
+        const dot = hasSug ? `<span class="guest-pill-dot" title="Tem sugestões"></span>` : "";
+        return `<button type="button" class="guest-pill-btn${active}" data-select-guest="${escapeHtml(name)}">${dot}${escapeHtml(name)}</button>`;
+      }).join("");
+
+      // 2. Campos do amigo selecionado
+      document.getElementById("suggestion-selected-name").textContent = selectedSuggestionGuest;
+      const entry = giftSuggestions[selectedSuggestionGuest] || { quote: "", items: [] };
+
+      const quoteInput = document.getElementById("suggestion-quote-input");
+      if (quoteInput.value !== (entry.quote || "")) {
+        quoteInput.value = entry.quote || "";
+      }
+
+      // 3. Lista de itens de presente
+      const itemsEl = document.getElementById("suggestion-items-list");
+      const items = Array.isArray(entry.items) ? entry.items : [];
+
+      if (items.length === 0) {
+        itemsEl.innerHTML = `
+          <div style="padding:1rem; border-radius:12px; border:1px dashed rgba(255,255,255,0.14); text-align:center; font-size:0.84rem; color:rgba(255,255,255,0.58);">
+            ${escapeHtml(selectedSuggestionGuest)} ainda não tem nenhum presente cadastrado. Clique em <strong>➕ Adicionar presente</strong> acima para incluir!
+          </div>
+        `;
+      } else {
+        itemsEl.innerHTML = items.map((it, idx) => `
+          <div class="suggestion-item-row" data-item-idx="${idx}">
+            <div class="suggestion-row-top">
+              <input
+                class="input"
+                type="text"
+                data-item-field="emoji"
+                data-item-idx="${idx}"
+                value="${escapeHtml(it.emoji || "🎁")}"
+                placeholder="🎁"
+                title="Emoji do presente"
+                style="text-align:center; padding:0.65rem 0.4rem;"
+              />
+              <input
+                class="input"
+                type="text"
+                data-item-field="title"
+                data-item-idx="${idx}"
+                value="${escapeHtml(it.title || "")}"
+                placeholder="Nome do presente (ex.: Protetor Solar)"
+              />
+              <input
+                class="input"
+                type="text"
+                data-item-field="desc"
+                data-item-idx="${idx}"
+                value="${escapeHtml(it.desc || "")}"
+                placeholder="Detalhe opcional (ex.: marca, tamanho, cor)"
+              />
+              <button class="btn btn-danger btn-sm" type="button" data-item-action="remove" data-item-idx="${idx}" title="Remover presente">🗑️</button>
+            </div>
+            <div class="suggestion-row-bottom">
+              <input
+                class="input"
+                type="url"
+                data-item-field="url"
+                data-item-idx="${idx}"
+                value="${escapeHtml(it.url || "")}"
+                placeholder="Link do presente (ou clique nos botões ao lado para gerar automaticamente)"
+              />
+              <button class="btn btn-sm" type="button" data-item-action="gen-ml" data-item-idx="${idx}" title="Gerar link de busca no Mercado Livre">🛒 Link ML</button>
+              <button class="btn btn-sm" type="button" data-item-action="gen-amz" data-item-idx="${idx}" title="Gerar link de busca na Amazon">📦 Link Amazon</button>
+            </div>
+          </div>
+        `).join("");
+      }
+    }
+
+    async function publishSuggestionsToGitHub(token) {
+      const cleanToken = String(token || "").trim();
+      if (!cleanToken) {
+        showToast("Cole o seu GitHub Token primeiro!");
+        return;
+      }
+
+      const apiUrl = `https://api.github.com/repos/${GITHUB_REPO}/contents/${SUGGESTIONS_FILE_PATH}`;
+      const headers = {
+        "Accept": "application/vnd.github+json",
+        "Authorization": `Bearer ${cleanToken}`,
+        "Content-Type": "application/json"
+      };
+
+      try {
+        showToast("Publicando sugestões no GitHub...");
+        // 1. Busca o SHA atual do arquivo (se existir)
+        let sha = undefined;
+        const getRes = await fetch(apiUrl, { headers });
+        if (getRes.ok) {
+          const fileMeta = await getRes.json();
+          sha = fileMeta.sha;
+        } else if (getRes.status === 401 || getRes.status === 403) {
+          throw new Error("Token inválido ou sem permissão de escrita em Contents.");
+        }
+
+        // 2. Codifica o JSON em Base64 UTF-8
+        const jsonStr = JSON.stringify(cleanSuggestionsObject(giftSuggestions), null, 2) + "\n";
+        const utf8Bytes = new TextEncoder().encode(jsonStr);
+        let bin = "";
+        for (let i = 0; i < utf8Bytes.length; i++) bin += String.fromCharCode(utf8Bytes[i]);
+        const contentBase64 = btoa(bin);
+
+        // 3. Envia o commit direto via API do GitHub
+        const putRes = await fetch(apiUrl, {
+          method: "PUT",
+          headers,
+          body: JSON.stringify({
+            message: "Atualizar sugestoes de presentes do Amigo Secreto",
+            content: contentBase64,
+            sha
+          })
+        });
+
+        if (!putRes.ok) {
+          const errData = await putRes.json().catch(() => ({}));
+          throw new Error(errData.message || `Erro HTTP ${putRes.status}`);
+        }
+
+        localStorage.setItem(GITHUB_TOKEN_KEY, cleanToken);
+        markSuggestionsDirty(false);
+        showToast("🚀 Publicado! Em ~30s todos os links já mostram as novas sugestões!");
+      } catch (err) {
+        showToast("Erro ao publicar: " + err.message);
+      }
+    }
+
     function renderAdminFriends() {
       const list = document.getElementById("friends-list");
       list.innerHTML = "";
@@ -1596,7 +2121,7 @@ Amigo Secreto! Clique aqui no link para saber qual amigo você tirou (guarda seg
         const receiverName = GUESTS[item.receiverIndex];
         const isDuplicateReceiver = receiverCounts[item.receiverIndex] > 1;
         const inviteUrl = buildInviteUrl(item.token);
-        const testLocalUrl = `${getDefaultBaseUrl()}?c=${item.token}`;
+        const testLocalUrl = `${getDefaultBaseUrl()}?c=${item.token}&preview=1`;
         const personalMsg = buildPersonalMessage(giverName, inviteUrl);
         const waUrl = `https://wa.me/?text=${encodeURIComponent(personalMsg)}`;
 
@@ -1615,7 +2140,7 @@ Amigo Secreto! Clique aqui no link para saber qual amigo você tirou (guarda seg
           ? `<div style="font-size:0.76rem; color:#fde68a;">⚠️ Atenção: ${receiverName} foi sorteado(a) por mais de uma pessoa.</div>`
           : "";
 
-        const hasSuggestionsTag = GIFT_SUGGESTIONS[receiverName]
+        const hasSuggestionsTag = guestHasSuggestions(receiverName)
           ? `<span style="font-size:0.74rem; color:#86efac;">✓ ${receiverName} tem sugestões</span>`
           : `<span style="font-size:0.74rem; color:rgba(255,255,255,0.45);">Sem sugestões</span>`;
 
@@ -1665,12 +2190,28 @@ Amigo Secreto! Clique aqui no link para saber qual amigo você tirou (guarda seg
       });
     }
 
-    function openAdminPanel() {
+    async function openAdminPanel() {
       document.getElementById("view-admin-login").classList.add("hidden");
       document.getElementById("view-admin-panel").classList.remove("hidden");
       document.title = "Admin — Amigo Secreto";
 
       loadAdminState();
+
+      // Carrega sugestões: usa rascunho local se houver alterações pendentes, senão busca do site publicado
+      const isLocalDirty = localStorage.getItem(SUGGESTIONS_DIRTY_KEY) === "1";
+      const localDraft = loadLocalSuggestionsDraft();
+      if (isLocalDirty && localDraft) {
+        giftSuggestions = localDraft;
+        suggestionsDirty = true;
+      } else {
+        giftSuggestions = await fetchPublishedSuggestions();
+        saveLocalSuggestionsDraft(giftSuggestions, false);
+        suggestionsDirty = false;
+      }
+      document.getElementById("suggestions-unsaved-badge").classList.toggle("hidden", !suggestionsDirty);
+
+      const savedToken = localStorage.getItem(GITHUB_TOKEN_KEY) || "";
+      document.getElementById("github-token-input").value = savedToken;
 
       const isLocalFile = window.location.protocol === "file:";
       const warningEl = document.getElementById("local-file-warning");
@@ -1687,6 +2228,7 @@ Amigo Secreto! Clique aqui no link para saber qual amigo você tirou (guarda seg
       document.getElementById("base-url-input").value = adminState.baseUrl;
       document.getElementById("message-template-input").value = adminState.messageTemplate;
 
+      renderSuggestionEditor();
       renderAdminFriends();
     }
 
@@ -1770,6 +2312,129 @@ Amigo Secreto! Clique aqui no link para saber qual amigo você tirou (guarda seg
         );
       });
 
+      /* ---- Eventos do Editor de Sugestões ---- */
+      document.getElementById("suggestion-guest-pills").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-select-guest]");
+        if (!btn) return;
+        selectedSuggestionGuest = btn.dataset.selectGuest;
+        renderSuggestionEditor();
+      });
+
+      document.getElementById("suggestion-quote-input").addEventListener("input", (e) => {
+        const entry = ensureGuestSuggestionEntry(selectedSuggestionGuest);
+        entry.quote = e.target.value;
+        markSuggestionsDirty(true);
+        renderAdminFriends();
+        // Atualiza bolinha verde na barra de pills sem perder o foco do textarea
+        const activeBtn = document.querySelector(`[data-select-guest="${selectedSuggestionGuest}"]`);
+        if (activeBtn) {
+          const hasSug = guestHasSuggestions(selectedSuggestionGuest);
+          const hasDot = Boolean(activeBtn.querySelector(".guest-pill-dot"));
+          if (hasSug && !hasDot) {
+            activeBtn.insertAdjacentHTML("afterbegin", `<span class="guest-pill-dot" title="Tem sugestões"></span>`);
+          } else if (!hasSug && hasDot) {
+            activeBtn.querySelector(".guest-pill-dot").remove();
+          }
+        }
+      });
+
+      document.getElementById("btn-add-suggestion-item").addEventListener("click", () => {
+        const entry = ensureGuestSuggestionEntry(selectedSuggestionGuest);
+        entry.items.push({ emoji: "🎁", title: "", desc: "Ver opções em nova aba", url: "" });
+        markSuggestionsDirty(true);
+        renderSuggestionEditor();
+        renderAdminFriends();
+        // Foca no campo de nome do item recém-criado
+        const rows = document.querySelectorAll('#suggestion-items-list [data-item-field="title"]');
+        if (rows.length) rows[rows.length - 1].focus();
+      });
+
+      document.getElementById("btn-clear-guest-suggestions").addEventListener("click", () => {
+        if (!guestHasSuggestions(selectedSuggestionGuest)) {
+          showToast(`${selectedSuggestionGuest} já está sem sugestões.`);
+          return;
+        }
+        if (!confirm(`Remover todas as sugestões de presente de ${selectedSuggestionGuest}?`)) return;
+        delete giftSuggestions[selectedSuggestionGuest];
+        markSuggestionsDirty(true);
+        renderSuggestionEditor();
+        renderAdminFriends();
+        showToast(`Sugestões de ${selectedSuggestionGuest} removidas.`);
+      });
+
+      const itemsListEl = document.getElementById("suggestion-items-list");
+      itemsListEl.addEventListener("input", (e) => {
+        const field = e.target.dataset.itemField;
+        if (!field) return;
+        const idx = Number(e.target.dataset.itemIdx);
+        const entry = ensureGuestSuggestionEntry(selectedSuggestionGuest);
+        if (!entry.items[idx]) return;
+        entry.items[idx][field] = e.target.value;
+        markSuggestionsDirty(true);
+        renderAdminFriends();
+      });
+
+      itemsListEl.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-item-action]");
+        if (!btn) return;
+        const action = btn.dataset.itemAction;
+        const idx = Number(btn.dataset.itemIdx);
+        const entry = ensureGuestSuggestionEntry(selectedSuggestionGuest);
+        const item = entry.items[idx];
+        if (!item) return;
+
+        if (action === "remove") {
+          entry.items.splice(idx, 1);
+          markSuggestionsDirty(true);
+          renderSuggestionEditor();
+          renderAdminFriends();
+          showToast("Presente removido.");
+        } else if (action === "gen-ml") {
+          if (!item.title.trim()) {
+            showToast("Digite o nome do presente primeiro!");
+            return;
+          }
+          item.url = buildMercadoLivreUrl(item.title);
+          markSuggestionsDirty(true);
+          renderSuggestionEditor();
+          showToast("Link do Mercado Livre gerado!");
+        } else if (action === "gen-amz") {
+          if (!item.title.trim()) {
+            showToast("Digite o nome do presente primeiro!");
+            return;
+          }
+          item.url = buildAmazonUrl(item.title);
+          markSuggestionsDirty(true);
+          renderSuggestionEditor();
+          showToast("Link da Amazon gerado!");
+        }
+      });
+
+      document.getElementById("btn-copy-suggestions-json").addEventListener("click", () => {
+        const jsonStr = JSON.stringify(cleanSuggestionsObject(giftSuggestions), null, 2);
+        copyToClipboard(
+          jsonStr,
+          "JSON copiado! Agora clique no passo 2, cole no GitHub e salve."
+        );
+      });
+
+      document.getElementById("btn-reload-suggestions-remote").addEventListener("click", async () => {
+        if (suggestionsDirty && !confirm("Descartar alterações locais e recarregar as sugestões que estão no site publicado?")) {
+          return;
+        }
+        giftSuggestions = await fetchPublishedSuggestions();
+        markSuggestionsDirty(false);
+        renderSuggestionEditor();
+        renderAdminFriends();
+        showToast("Sugestões recarregadas do site publicado!");
+      });
+
+      document.getElementById("btn-publish-github-api").addEventListener("click", () => {
+        const token = document.getElementById("github-token-input").value;
+        publishSuggestionsToGitHub(token);
+      });
+
+      /* ---- Eventos dos Cards dos Participantes ---- */
       const friendsList = document.getElementById("friends-list");
       friendsList.addEventListener("click", (e) => {
         const btn = e.target.closest("[data-action]");
@@ -1845,7 +2510,7 @@ Amigo Secreto! Clique aqui no link para saber qual amigo você tirou (guarda seg
       if (params.has("c")) {
         const invite = decodeInviteToken(params.get("c"));
         if (invite) {
-          initRevealView(invite);
+          initRevealView(invite, params.get("preview") === "1");
         } else {
           document.getElementById("view-invalid").classList.remove("hidden");
         }
